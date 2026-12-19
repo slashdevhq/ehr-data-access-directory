@@ -1,0 +1,1167 @@
+[
+  {
+    "id": "eclinicalworks",
+    "name": "eClinicalWorks",
+    "kind": "EHR",
+    "question": "Does eClinicalWorks have an API?",
+    "summary": "**Yes.** eClinicalWorks has FHIR APIs for patient apps, provider apps and bulk access, plus a separate healow Scheduling API for booking. For dashboards, its scheduled eBO reports are usually the quicker route.",
+    "start_with": "eBO scheduled reports",
+    "facts": {
+      "fhir_api": {
+        "status": "documented",
+        "note": "FHIR R4 for patient apps, provider apps and bulk access",
+        "sources": [
+          "https://www.eclinicalworks.com/resources/certified-ehr-technology/"
+        ]
+      },
+      "other_api": {
+        "status": "documented",
+        "note": "healow Scheduling API for booking, and HL7 messages",
+        "sources": [
+          "https://connect4.healow.com/apps/jsp/dev/r4/gettingStarted.jsp",
+          "https://www.eclinicalworks.com/products-services/interoperability/practice-management-integrations/"
+        ]
+      },
+      "appointments": {
+        "status": "documented",
+        "note": "In eBO reports and HL7 SIU messages. The healow API is for booking, not reporting",
+        "sources": [
+          "https://www.eclinicalworks.com/products-services/ebo/",
+          "https://www.eclinicalworks.com/products-services/interoperability/practice-management-integrations/"
+        ]
+      },
+      "billing": {
+        "status": "documented",
+        "note": "In eBO reports, HL7 DFT messages and outbound 837 claim files",
+        "sources": [
+          "https://www.eclinicalworks.com/products-services/ebo/",
+          "https://www.eclinicalworks.com/products-services/interoperability/financial-integrations/"
+        ]
+      },
+      "bulk_export": {
+        "status": "limited",
+        "note": "There is a bulk FHIR API, but its portal returned an error, so we couldn't confirm what it covers",
+        "sources": [
+          "https://www.eclinicalworks.com/resources/certified-ehr-technology/"
+        ]
+      },
+      "ehi_export": {
+        "status": "limited",
+        "note": "One patient on demand, the whole practice by request. The page that explains the format returned an error",
+        "sources": [
+          "https://www.eclinicalworks.com/resources/certified-ehr-technology/"
+        ]
+      },
+      "scheduled_reports": {
+        "status": "documented",
+        "note": "All eBO reports can be scheduled and sent by email",
+        "sources": [
+          "https://www.eclinicalworks.com/products-services/ebo/"
+        ]
+      },
+      "access_approval": {
+        "status": "documented",
+        "note": "The practice turns FHIR on inside eClinicalWorks (On-Demand Activation)",
+        "sources": [
+          "https://www.eclinicalworks.com/resources/certified-ehr-technology/"
+        ]
+      },
+      "published_fees": {
+        "status": "limited",
+        "note": "Certified FHIR APIs are free for now, with 30 days' notice of any fee. The Scheduling API needs a pricing agreement, and we found no amounts",
+        "sources": [
+          "https://www.eclinicalworks.com/resources/certified-ehr-technology/",
+          "https://connect4.healow.com/apps/jsp/dev/r4/gettingStarted.jsp"
+        ]
+      },
+      "developer_portal": {
+        "status": "documented",
+        "note": "Patient app documentation is public, and there is a sandbox",
+        "sources": [
+          "https://connect4.healow.com/apps/jsp/dev/r4/gettingStarted.jsp"
+        ]
+      }
+    },
+    "quote": "at no cost at this time",
+    "quote_source": "https://www.eclinicalworks.com/resources/certified-ehr-technology/",
+    "check": "auto",
+    "look_here": [],
+    "slashdev_page": "https://slashdev.io/eclinicalworks-data-access",
+    "last_checked": "2026-12-19"
+  },
+  {
+    "id": "athenahealth",
+    "name": "athenahealth",
+    "kind": "EHR",
+    "question": "Does athenahealth have an API?",
+    "summary": "**We couldn't confirm the details ourselves.** athenahealth runs public developer and certification pages, but its sites refused our automated visits, and we don't work around blocks. So every row below is \"not checked\", which says nothing about what athenahealth offers. Open the links below to see its current answer.",
+    "start_with": null,
+    "facts": {
+      "fhir_api": {
+        "status": "not_checked",
+        "note": "athenahealth's site blocked our visit",
+        "sources": []
+      },
+      "other_api": {
+        "status": "not_checked",
+        "note": "athenahealth's site blocked our visit",
+        "sources": []
+      },
+      "appointments": {
+        "status": "not_checked",
+        "note": "athenahealth's site blocked our visit",
+        "sources": []
+      },
+      "billing": {
+        "status": "not_checked",
+        "note": "athenahealth's site blocked our visit",
+        "sources": []
+      },
+      "bulk_export": {
+        "status": "not_checked",
+        "note": "athenahealth's site blocked our visit",
+        "sources": []
+      },
+      "ehi_export": {
+        "status": "not_checked",
+        "note": "athenahealth's site blocked our visit",
+        "sources": []
+      },
+      "scheduled_reports": {
+        "status": "not_checked",
+        "note": "athenahealth's site blocked our visit",
+        "sources": []
+      },
+      "access_approval": {
+        "status": "not_checked",
+        "note": "athenahealth's site blocked our visit",
+        "sources": []
+      },
+      "published_fees": {
+        "status": "not_checked",
+        "note": "athenahealth's site blocked our visit",
+        "sources": []
+      },
+      "developer_portal": {
+        "status": "not_checked",
+        "note": "athenahealth's site blocked our visit",
+        "sources": []
+      }
+    },
+    "quote": "",
+    "quote_source": "",
+    "check": "none",
+    "look_here": [
+      [
+        "Developer portal",
+        "https://www.athenahealth.com/developer-portal"
+      ],
+      [
+        "API documentation",
+        "https://docs.athenahealth.com/api/"
+      ],
+      [
+        "EHI export guide on its FHIR documentation site",
+        "https://docs.mydata.athenahealth.com/fhir-r4/ehiexport.html"
+      ]
+    ],
+    "slashdev_page": "https://slashdev.io/athenahealth-data-access",
+    "last_checked": "2026-12-19"
+  },
+  {
+    "id": "modmed",
+    "name": "ModMed",
+    "kind": "EHR",
+    "question": "Does ModMed have an API?",
+    "summary": "**Yes, two.** ModMed has a certified FHIR API with no fee, and a paid Proprietary API that adds appointments and charges. The paid one works with EMA and ModMed Practice Management. It doesn't support gGastro.",
+    "start_with": "Proprietary API for appointments and charges, or ModMed AI Analytics for scheduled reports",
+    "facts": {
+      "fhir_api": {
+        "status": "documented",
+        "note": "FHIR R4 for EMA, ModMed Practice Management, ModMed GI and gGastro",
+        "sources": [
+          "https://portal.api.modmed.com/"
+        ]
+      },
+      "other_api": {
+        "status": "documented",
+        "note": "EMA Proprietary API: create, read, search and update",
+        "sources": [
+          "https://portal.api.modmed.com/",
+          "https://portal.api.modmed.com/docs/ema-proprietary-api"
+        ]
+      },
+      "appointments": {
+        "status": "documented",
+        "note": "In the Proprietary API. They aren't on the certified bulk export's list",
+        "sources": [
+          "https://portal.api.modmed.com/reference/get_fhir-v2-appointment",
+          "https://portal.api.modmed.com/reference/post_export"
+        ]
+      },
+      "billing": {
+        "status": "limited",
+        "note": "Charges are in the Proprietary API. We found no payments or claims in its public list",
+        "sources": [
+          "https://portal.api.modmed.com/reference/chargesfinancial"
+        ]
+      },
+      "bulk_export": {
+        "status": "documented",
+        "note": "The certified API exports 25 types of record for all patients. Appointments and charges aren't among them",
+        "sources": [
+          "https://portal.api.modmed.com/reference/post_export"
+        ]
+      },
+      "ehi_export": {
+        "status": "documented",
+        "note": "One patient from inside EMA. All patients through a support case, as CSV files plus PDFs of visits",
+        "sources": [
+          "https://www.modmed.com/onc-certification/",
+          "https://www.modmed.com/wp-content/uploads/2025/02/crp-12146-EMA-Mandatory-Disclosures-Feb-25-Update-FINAL.pdf"
+        ]
+      },
+      "scheduled_reports": {
+        "status": "documented",
+        "note": "ModMed AI Analytics can send scheduled PDF or Excel reports to people you choose",
+        "sources": [
+          "https://www.modmed.com/press-release/modmed-launches-new-modmed-ai-analytics-at-momentum-2026/"
+        ]
+      },
+      "access_approval": {
+        "status": "documented",
+        "note": "Certified: register the app, then a practice admin adds its client ID for bulk access. Proprietary: request developer tools",
+        "sources": [
+          "https://portal.api.modmed.com/docs/register-to-become-a-modmed-certified-fhir-api-vendor",
+          "https://portal.api.modmed.com/docs/ema-proprietary-api"
+        ]
+      },
+      "published_fees": {
+        "status": "limited",
+        "note": "No fee for the certified API or the standard EHI export. The Proprietary API has a fee, but we found no amount",
+        "sources": [
+          "https://www.modmed.com/wp-content/uploads/2025/02/crp-12146-EMA-Mandatory-Disclosures-Feb-25-Update-FINAL.pdf"
+        ]
+      },
+      "developer_portal": {
+        "status": "documented",
+        "note": "Public documentation for both APIs",
+        "sources": [
+          "https://portal.api.modmed.com/"
+        ]
+      }
+    },
+    "quote": "It will not be able to support gGastro customers.",
+    "quote_source": "https://portal.api.modmed.com/",
+    "check": "auto",
+    "look_here": [],
+    "slashdev_page": "https://slashdev.io/modmed-data-access",
+    "last_checked": "2026-12-19"
+  },
+  {
+    "id": "nextgen",
+    "name": "NextGen",
+    "kind": "EHR",
+    "question": "Does NextGen have an API?",
+    "summary": "**Yes.** NextGen Enterprise has Enterprise APIs with more than 800 routes, plus FHIR. NextGen Office has FHIR APIs, including a bulk one with published prices. Check which product you have first, because the answers differ.",
+    "start_with": "Open Access Developer Program on Enterprise, which has no fee for a client's own apps",
+    "facts": {
+      "fhir_api": {
+        "status": "documented",
+        "note": "Enterprise: DSTU2 and R4 for patient apps. Office: R4",
+        "sources": [
+          "https://www.nextgen.com/api"
+        ]
+      },
+      "other_api": {
+        "status": "documented",
+        "note": "Enterprise only: a REST API with more than 800 routes, some of which can write data",
+        "sources": [
+          "https://www.nextgen.com/api"
+        ]
+      },
+      "appointments": {
+        "status": "limited",
+        "note": "NextGen says its Enterprise APIs cover practice management data. The full list of routes is only open to approved developers",
+        "sources": [
+          "https://www.nextgen.com/api"
+        ]
+      },
+      "billing": {
+        "status": "limited",
+        "note": "Same as appointments: practice management data is covered, but the detail isn't public",
+        "sources": [
+          "https://www.nextgen.com/api"
+        ]
+      },
+      "bulk_export": {
+        "status": "limited",
+        "note": "Office has a Bulk FHIR API, limited to one request per patient per week. We found no bulk API described for Enterprise",
+        "sources": [
+          "https://www.nextgen.com/api",
+          "https://www.nextgen.com/api/regulatory-ngo"
+        ]
+      },
+      "ehi_export": {
+        "status": "not_checked",
+        "note": "A help page for exporting a patient's EHI exists, but its text didn't load for us",
+        "sources": []
+      },
+      "scheduled_reports": {
+        "status": "not_checked",
+        "note": "The report help pages didn't load for us",
+        "sources": []
+      },
+      "access_approval": {
+        "status": "documented",
+        "note": "Enterprise: submit the onboarding form, sign API terms and test before going live. Office: contact the API team",
+        "sources": [
+          "https://www.nextgen.com/api",
+          "https://www.nextgen.com/api/regulatory-nge",
+          "https://www.nextgen.com/api/regulatory-ngo"
+        ]
+      },
+      "published_fees": {
+        "status": "documented",
+        "note": "Office bulk: $2,400 once plus $100 a month, per vendor per practice. Enterprise: free for patient apps and for a client's own apps, variable for vendors",
+        "sources": [
+          "https://www.nextgen.com/api/regulatory-ngo",
+          "https://www.nextgen.com/api/regulatory-nge"
+        ]
+      },
+      "developer_portal": {
+        "status": "documented",
+        "note": "Public overview. Full Enterprise documentation comes after you apply",
+        "sources": [
+          "https://www.nextgen.com/api",
+          "https://www.nextgen.com/developer-program"
+        ]
+      }
+    },
+    "quote": "NextGen Office Bulk FHIR API - $2,400",
+    "quote_source": "https://www.nextgen.com/api/regulatory-ngo",
+    "check": "auto",
+    "look_here": [
+      [
+        "Extract Patient EHI (NextGen Enterprise help)",
+        "https://docs.nextgen.com/en-US/file-maintenance-help-for-nextgenc2ae-enterprise-3270135/extract-patient-ehi-290684"
+      ]
+    ],
+    "slashdev_page": "https://slashdev.io/nextgen-data-access",
+    "last_checked": "2026-12-19"
+  },
+  {
+    "id": "tebra",
+    "name": "Tebra (formerly Kareo)",
+    "kind": "EHR",
+    "question": "Does Tebra have an API?",
+    "summary": "**Yes.** Tebra's SOAP API covers appointments, charges and payments, and a separate FHIR API covers clinical records. Tebra doesn't push updates out, so your system has to ask for new data.",
+    "start_with": "SOAP API",
+    "facts": {
+      "fhir_api": {
+        "status": "documented",
+        "note": "Clinical records for patient, clinician and backend apps",
+        "sources": [
+          "https://www.tebra.com/wp-content/uploads/2025/05/Tebra-FHIR-API-User-Guide.pdf"
+        ]
+      },
+      "other_api": {
+        "status": "documented",
+        "note": "SOAP API. Tebra says it has no HL7 messaging, and doesn't push data out",
+        "sources": [
+          "https://helpme.tebra.com/Tebra_PM/12_API_and_Integration"
+        ]
+      },
+      "appointments": {
+        "status": "documented",
+        "note": "Read, create and delete through the SOAP API",
+        "sources": [
+          "https://helpme.tebra.com/Tebra_PM/12_API_and_Integration"
+        ]
+      },
+      "billing": {
+        "status": "documented",
+        "note": "Read charges, payments and transactions through the SOAP API",
+        "sources": [
+          "https://helpme.tebra.com/Tebra_PM/12_API_and_Integration"
+        ]
+      },
+      "bulk_export": {
+        "status": "documented",
+        "note": "Backend FHIR apps can make approved bulk transfers. You can also export clinical summaries and documents in bulk",
+        "sources": [
+          "https://www.tebra.com/wp-content/uploads/2025/05/Tebra-FHIR-API-User-Guide.pdf",
+          "https://helpme.tebra.com/Platform/Practice_Settings/Data_Management/Export_Patient_Clinical_Data"
+        ]
+      },
+      "ehi_export": {
+        "status": "documented",
+        "note": "One patient or all of them, with no developer help. Clinical records as C-CDA files, claims and billing as PDFs",
+        "sources": [
+          "https://www.tebra.com/tebra-resources/macra-mips"
+        ]
+      },
+      "scheduled_reports": {
+        "status": "limited",
+        "note": "Clinical exports can repeat weekly or monthly. We found no scheduled appointment or billing reports",
+        "sources": [
+          "https://helpme.tebra.com/Platform/Practice_Settings/Data_Management/Export_Patient_Clinical_Data"
+        ]
+      },
+      "access_approval": {
+        "status": "documented",
+        "note": "SOAP: your system administrator creates a customer key. FHIR backend apps: Customer Care turns it on for the practice",
+        "sources": [
+          "https://helpme.tebra.com/Tebra_PM/12_API_and_Integration",
+          "https://www.tebra.com/wp-content/uploads/2025/05/Tebra-FHIR-API-User-Guide.pdf"
+        ]
+      },
+      "published_fees": {
+        "status": "limited",
+        "note": "No fee for patient FHIR apps. Clinician and bulk apps cost extra, but we found no amounts, or any fee stated for SOAP",
+        "sources": [
+          "https://www.tebra.com/wp-content/uploads/2025/05/Tebra-FHIR-API-User-Guide.pdf"
+        ]
+      },
+      "developer_portal": {
+        "status": "documented",
+        "note": "Public SOAP help pages, and a portal called appSphere for FHIR apps",
+        "sources": [
+          "https://helpme.tebra.com/Tebra_PM/12_API_and_Integration",
+          "https://www.tebra.com/wp-content/uploads/2025/05/Tebra-FHIR-API-User-Guide.pdf"
+        ]
+      }
+    },
+    "quote": "Tebra’s API is a SOAP-based web service.",
+    "quote_source": "https://helpme.tebra.com/Tebra_PM/12_API_and_Integration",
+    "check": "auto",
+    "look_here": [],
+    "slashdev_page": "https://slashdev.io/tebra-data-access",
+    "last_checked": "2026-12-19"
+  },
+  {
+    "id": "advancedmd",
+    "name": "AdvancedMD",
+    "kind": "EHR",
+    "question": "Does AdvancedMD have an API?",
+    "summary": "**Yes, and it has a reporting route too.** AdvancedMD has its own Connect APIs, read-only FHIR APIs, and an ODBC driver. ODBC is a standard way to run database queries, and AdvancedMD suggests it for data warehouses.",
+    "start_with": "ODBC, or Data Export if you only need a one-time copy",
+    "facts": {
+      "fhir_api": {
+        "status": "documented",
+        "note": "FHIR R4, read only, for patient and provider apps",
+        "sources": [
+          "https://www.advancedmd.com/group-practice/developer-solutions/"
+        ]
+      },
+      "other_api": {
+        "status": "documented",
+        "note": "Connect APIs in XML-RPC and REST formats, plus ODBC",
+        "sources": [
+          "https://www.advancedmd.com/group-practice/developer-solutions/"
+        ]
+      },
+      "appointments": {
+        "status": "documented",
+        "note": "Connect APIs list appointment scheduling as a use. The Data Export can include appointments",
+        "sources": [
+          "https://www.advancedmd.com/group-practice/developer-solutions/",
+          "https://www.advancedmd.com/medical-office-software/data-export/"
+        ]
+      },
+      "billing": {
+        "status": "documented",
+        "note": "The Data Export includes charges, payments and write-offs",
+        "sources": [
+          "https://www.advancedmd.com/medical-office-software/data-export/"
+        ]
+      },
+      "bulk_export": {
+        "status": "documented",
+        "note": "ODBC for a full copy and then changes only, or a Data Export as a Microsoft Access file",
+        "sources": [
+          "https://www.advancedmd.com/group-practice/developer-solutions/",
+          "https://www.advancedmd.com/medical-office-software/data-export/"
+        ]
+      },
+      "ehi_export": {
+        "status": "documented",
+        "note": "One patient at any time. The bulk options are listed as needing developer assistance",
+        "sources": [
+          "https://www.advancedmd.com/medical-office-software/data-export/"
+        ]
+      },
+      "scheduled_reports": {
+        "status": "documented",
+        "note": "The standard Report Center can run key reports on a schedule",
+        "sources": [
+          "https://www.advancedmd.com/learn/practice-management-demo/"
+        ]
+      },
+      "access_approval": {
+        "status": "documented",
+        "note": "Sign a developer agreement, build in the sandbox, then show the integration working to get live access",
+        "sources": [
+          "https://www.advancedmd.com/group-practice/developer-solutions/"
+        ]
+      },
+      "published_fees": {
+        "status": "limited",
+        "note": "No fee for FHIR, or for EHI export of one patient or when changing EHR. Other exports may cost extra. Connect API fees apply, but we found no amounts",
+        "sources": [
+          "https://info.advancedmd.com/rs/332-PCG-555/images/advancedmd-sheet-costsLimitationDisclosure.pdf",
+          "https://www.advancedmd.com/group-practice/developer-solutions/"
+        ]
+      },
+      "developer_portal": {
+        "status": "limited",
+        "note": "Public overview. Full documentation comes after you sign, and the older developer address sent us to a status page",
+        "sources": [
+          "https://www.advancedmd.com/group-practice/developer-solutions/"
+        ]
+      }
+    },
+    "quote": "Developers can use SQL queries via ODBC to extract client data directly from AdvancedMD systems.",
+    "quote_source": "https://www.advancedmd.com/group-practice/developer-solutions/",
+    "check": "auto",
+    "look_here": [],
+    "slashdev_page": "https://slashdev.io/advancedmd-data-access",
+    "last_checked": "2026-12-19"
+  },
+  {
+    "id": "dentrix",
+    "name": "Dentrix",
+    "kind": "Dental",
+    "question": "Does Dentrix have an API?",
+    "summary": "**Yes.** Henry Schein One runs an API program for Dentrix, and a separate one for Dentrix Ascend. The rows below are about Dentrix, the version installed in your office. Its API runs inside your office too, so a cloud dashboard needs a small program installed there.",
+    "start_with": "An already approved vendor, or the Reports and Tasks Scheduler",
+    "facts": {
+      "fhir_api": {
+        "status": "not_found",
+        "note": "The pages we read don't mention FHIR. They do say there is no HL7 interface",
+        "sources": []
+      },
+      "other_api": {
+        "status": "documented",
+        "note": "Dentrix API, with ODBC access for approved apps",
+        "sources": [
+          "https://ddp.dentrix.com/pages/faq"
+        ]
+      },
+      "appointments": {
+        "status": "documented",
+        "note": "On the published list of API functions, as patient appointments",
+        "sources": [
+          "https://ddp.dentrix.com/pages/faq"
+        ]
+      },
+      "billing": {
+        "status": "documented",
+        "note": "Ledger transactions are on the published list, and there is a Claims Summary API",
+        "sources": [
+          "https://ddp.dentrix.com/pages/faq"
+        ]
+      },
+      "bulk_export": {
+        "status": "limited",
+        "note": "Approved apps can query data through ODBC. We found no one-step export of everything",
+        "sources": [
+          "https://ddp.dentrix.com/pages/faq"
+        ]
+      },
+      "ehi_export": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "scheduled_reports": {
+        "status": "documented",
+        "note": "The Reports and Tasks Scheduler runs reports daily, weekly, monthly or yearly",
+        "sources": [
+          "https://magazine.dentrix.com/schedule-routine-tasks-and-reports-to-run-automatically/"
+        ]
+      },
+      "access_approval": {
+        "status": "documented",
+        "note": "Apply, meet the team, sign the API agreement, then get a key",
+        "sources": [
+          "https://ddp.dentrix.com/pages/faq"
+        ]
+      },
+      "published_fees": {
+        "status": "limited",
+        "note": "$5,000 to set up read access and $5,000 for write access, plus a monthly royalty. The monthly amount isn't published",
+        "sources": [
+          "https://ddp.dentrix.com/pages/faq"
+        ]
+      },
+      "developer_portal": {
+        "status": "documented",
+        "note": "Public FAQ with a list of API functions. Full documentation is for members",
+        "sources": [
+          "https://ddp.dentrix.com/pages/faq"
+        ]
+      }
+    },
+    "quote": "$5,000 READ, $5,000 WRITE",
+    "quote_source": "https://ddp.dentrix.com/pages/faq",
+    "check": "manual",
+    "look_here": [
+      [
+        "Henry Schein One API Exchange, for vendors",
+        "https://www.henryscheinone.com/dental-solutions/api-exchange/api-exchange-vendors/"
+      ],
+      [
+        "Who pays for the API (customer FAQ)",
+        "https://www.henryscheinone.com/dental-solutions/api-exchange/customer-faqs/"
+      ]
+    ],
+    "slashdev_page": "https://slashdev.io/dentrix-data-access",
+    "last_checked": "2026-12-19"
+  },
+  {
+    "id": "open-dental",
+    "name": "Open Dental",
+    "kind": "Dental",
+    "question": "Does Open Dental have an API?",
+    "summary": "**Yes.** Open Dental publishes its full REST API and its prices, with a free tier for reading data. It can also run a read-only SQL query and send the result as a CSV file.",
+    "start_with": "API queries to CSV",
+    "facts": {
+      "fhir_api": {
+        "status": "limited",
+        "note": "A separate FHIR API exists. The newest specification we found is for version 19.4, so ask what is current",
+        "sources": [
+          "https://www.opendental.com/site/apispecification.html",
+          "https://www.opendental.com/resources/OpenDentalFHIR19-4Spec.pdf"
+        ]
+      },
+      "other_api": {
+        "status": "documented",
+        "note": "REST API that can read, create, update and delete",
+        "sources": [
+          "https://www.opendental.com/site/apispecification.html"
+        ]
+      },
+      "appointments": {
+        "status": "documented",
+        "note": "Read, create and update, including status and open slots",
+        "sources": [
+          "https://www.opendental.com/site/apiappointments.html"
+        ]
+      },
+      "billing": {
+        "status": "documented",
+        "note": "Claims, payments, payment splits and adjustments",
+        "sources": [
+          "https://www.opendental.com/site/apispecification.html"
+        ]
+      },
+      "bulk_export": {
+        "status": "documented",
+        "note": "Read-only SQL queries, with results saved as CSV to your secure (SFTP) folder",
+        "sources": [
+          "https://www.opendental.com/site/apiqueries.html"
+        ]
+      },
+      "ehi_export": {
+        "status": "not_found",
+        "note": "We searched its site and found nothing public",
+        "sources": []
+      },
+      "scheduled_reports": {
+        "status": "limited",
+        "note": "We found no built-in scheduler. A developer can run API queries on a timer",
+        "sources": [
+          "https://www.opendental.com/site/apiqueries.html"
+        ]
+      },
+      "access_approval": {
+        "status": "documented",
+        "note": "Ask Open Dental for developer access (one to three business days). The office then adds and controls the key",
+        "sources": [
+          "https://www.opendental.com/site/apisetup.html"
+        ]
+      },
+      "published_fees": {
+        "status": "documented",
+        "note": "Per location, per month, paid by the developer: free to read, $15 with queries, $30 or $35 for more",
+        "sources": [
+          "https://www.opendental.com/site/apipermissions.html"
+        ]
+      },
+      "developer_portal": {
+        "status": "documented",
+        "note": "Full public documentation",
+        "sources": [
+          "https://www.opendental.com/site/apispecification.html"
+        ]
+      }
+    },
+    "quote": "Free - Read All (1 request per 5 seconds throttle)",
+    "quote_source": "https://www.opendental.com/site/apipermissions.html",
+    "check": "auto",
+    "look_here": [],
+    "slashdev_page": "https://slashdev.io/open-dental-data-access",
+    "last_checked": "2026-12-19"
+  },
+  {
+    "id": "eaglesoft",
+    "name": "Eaglesoft",
+    "kind": "Dental",
+    "question": "Does Eaglesoft have an API?",
+    "summary": "**Yes, but very little about it is public.** Patterson's support site says the Eaglesoft API installs with the Eaglesoft server. Patterson tells practices to use only vendors it has authorized, and we found no public list of the data the API covers.",
+    "start_with": "A vendor on Patterson's authorized list",
+    "facts": {
+      "fhir_api": {
+        "status": "not_found",
+        "note": "We found nothing public",
+        "sources": []
+      },
+      "other_api": {
+        "status": "limited",
+        "note": "The Eaglesoft API exists for version 18 and above. We found no public documentation of what it covers",
+        "sources": [
+          "https://pattersonsupport.custhelp.com/app/answers/detail/a_id/23926/~/download-and-install-eaglesoft-api"
+        ]
+      },
+      "appointments": {
+        "status": "not_found",
+        "note": "We found nothing public on what the API returns",
+        "sources": []
+      },
+      "billing": {
+        "status": "not_found",
+        "note": "We found nothing public on what the API returns",
+        "sources": []
+      },
+      "bulk_export": {
+        "status": "not_found",
+        "note": "We found nothing public",
+        "sources": []
+      },
+      "ehi_export": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "scheduled_reports": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "access_approval": {
+        "status": "documented",
+        "note": "Use a vendor Patterson has authorized. The practice then switches that app on. The 2023 license bars scraping, and bars unapproved vendors without Patterson's written consent",
+        "sources": [
+          "https://pattersonsupport.custhelp.com/app/answers/detail/a_id/18100/~/eaglesoft-third-party-integrations",
+          "https://pattersonsupport.custhelp.com/app/answers/detail/a_id/23926/~/download-and-install-eaglesoft-api",
+          "https://pattersonsupport.custhelp.com/euf/assets/Answers/33604/EagleSoft%20EULA%20Final-Final%2010-11-23.pdf"
+        ]
+      },
+      "published_fees": {
+        "status": "not_found",
+        "note": "We found nothing public",
+        "sources": []
+      },
+      "developer_portal": {
+        "status": "not_checked",
+        "note": "Patterson's vendor program page blocked our visit",
+        "sources": []
+      }
+    },
+    "quote": "We strongly encourage you to only use services from the below authorized vendors.",
+    "quote_source": "https://pattersonsupport.custhelp.com/app/answers/detail/a_id/18100/~/eaglesoft-third-party-integrations",
+    "check": "auto",
+    "look_here": [
+      [
+        "Patterson Innovation Connection, for software vendors",
+        "https://www.pattersondental.com/cp/software/dental-practice-management-software/patterson-innovation-connection-software-vendors"
+      ]
+    ],
+    "slashdev_page": "https://slashdev.io/eaglesoft-data-access",
+    "last_checked": "2026-12-19"
+  },
+  {
+    "id": "epic",
+    "name": "Epic",
+    "kind": "EHR",
+    "question": "Does Epic have an API?",
+    "summary": "**Yes.** Epic publishes its API and interface specifications on open.epic and says more than 750 of them have no cost. If you work with a hospital or clinic on Epic, bring in its IT team early.",
+    "start_with": "open.epic, with the health system's IT team",
+    "facts": {
+      "fhir_api": {
+        "status": "documented",
+        "note": "FHIR R4, including USCDI v5 data from the August 2026 release",
+        "sources": [
+          "https://open.epic.com/"
+        ]
+      },
+      "other_api": {
+        "status": "documented",
+        "note": "Web services and standard interfaces as well as FHIR",
+        "sources": [
+          "https://open.epic.com/"
+        ]
+      },
+      "appointments": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "billing": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "bulk_export": {
+        "status": "limited",
+        "note": "Epic points to FHIR bulk data access as an option. We didn't check its limits",
+        "sources": [
+          "https://open.epic.com/EHITables"
+        ]
+      },
+      "ehi_export": {
+        "status": "documented",
+        "note": "A manual, one-time export as tab-separated files, with a public index of the tables",
+        "sources": [
+          "https://open.epic.com/EHITables"
+        ]
+      },
+      "scheduled_reports": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "access_approval": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "published_fees": {
+        "status": "limited",
+        "note": "More than 750 APIs and interfaces at no cost. We didn't check what paid programs cost",
+        "sources": [
+          "https://open.epic.com/"
+        ]
+      },
+      "developer_portal": {
+        "status": "documented",
+        "note": "Public specifications, playbooks and app templates",
+        "sources": [
+          "https://open.epic.com/"
+        ]
+      }
+    },
+    "quote": "EHI Export functionality allows health systems to do a manual one-time export of health data for one or more patients.",
+    "quote_source": "https://open.epic.com/EHITables",
+    "check": "auto",
+    "look_here": [],
+    "slashdev_page": "https://slashdev.io/ehr-integrations",
+    "last_checked": "2026-12-19"
+  },
+  {
+    "id": "oracle-health",
+    "name": "Oracle Health (formerly Cerner)",
+    "kind": "EHR",
+    "question": "Does Oracle Health have an API?",
+    "summary": "**Yes.** Oracle documents FHIR R4 APIs for its Millennium platform in public, including bulk export for a group of patients. It no longer supports the older DSTU 2 version.",
+    "start_with": null,
+    "facts": {
+      "fhir_api": {
+        "status": "documented",
+        "note": "FHIR R4 on the Millennium platform",
+        "sources": [
+          "https://docs.oracle.com/en/industries/health/millennium-platform-apis/"
+        ]
+      },
+      "other_api": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "appointments": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "billing": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "bulk_export": {
+        "status": "documented",
+        "note": "Bulk export for a group of patients, aimed at clinical data",
+        "sources": [
+          "https://docs.oracle.com/en/industries/health/millennium-platform-apis/mfbda/bulk_data_access.html"
+        ]
+      },
+      "ehi_export": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "scheduled_reports": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "access_approval": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "published_fees": {
+        "status": "not_checked",
+        "note": "Oracle has a page on API access and fees that we didn't open",
+        "sources": []
+      },
+      "developer_portal": {
+        "status": "documented",
+        "note": "Public documentation, with open and secure sandboxes",
+        "sources": [
+          "https://docs.oracle.com/en/industries/health/millennium-platform-apis/"
+        ]
+      }
+    },
+    "quote": "Oracle no longer supports DSTU 2 FHIR APIs.",
+    "quote_source": "https://docs.oracle.com/en/industries/health/millennium-platform-apis/",
+    "check": "auto",
+    "look_here": [],
+    "slashdev_page": "https://slashdev.io/ehr-integrations",
+    "last_checked": "2026-12-19"
+  },
+  {
+    "id": "veradigm",
+    "name": "Veradigm (formerly Allscripts)",
+    "kind": "EHR",
+    "question": "Does Veradigm have an API?",
+    "summary": "**We couldn't check.** Veradigm's developer site refused our automated visit. That says nothing about what it offers.",
+    "start_with": null,
+    "facts": {
+      "fhir_api": {
+        "status": "not_checked",
+        "note": "Veradigm's developer site blocked our visit",
+        "sources": []
+      },
+      "other_api": {
+        "status": "not_checked",
+        "note": "Veradigm's developer site blocked our visit",
+        "sources": []
+      },
+      "appointments": {
+        "status": "not_checked",
+        "note": "Veradigm's developer site blocked our visit",
+        "sources": []
+      },
+      "billing": {
+        "status": "not_checked",
+        "note": "Veradigm's developer site blocked our visit",
+        "sources": []
+      },
+      "bulk_export": {
+        "status": "not_checked",
+        "note": "Veradigm's developer site blocked our visit",
+        "sources": []
+      },
+      "ehi_export": {
+        "status": "not_checked",
+        "note": "Veradigm's developer site blocked our visit",
+        "sources": []
+      },
+      "scheduled_reports": {
+        "status": "not_checked",
+        "note": "Veradigm's developer site blocked our visit",
+        "sources": []
+      },
+      "access_approval": {
+        "status": "not_checked",
+        "note": "Veradigm's developer site blocked our visit",
+        "sources": []
+      },
+      "published_fees": {
+        "status": "not_checked",
+        "note": "Veradigm's developer site blocked our visit",
+        "sources": []
+      },
+      "developer_portal": {
+        "status": "not_checked",
+        "note": "Veradigm's developer site blocked our visit",
+        "sources": []
+      }
+    },
+    "quote": "",
+    "quote_source": "",
+    "check": "none",
+    "look_here": [
+      [
+        "Veradigm developer site",
+        "https://developer.veradigm.com/"
+      ]
+    ],
+    "slashdev_page": "https://slashdev.io/ehr-integrations",
+    "last_checked": "2026-12-19"
+  },
+  {
+    "id": "drchrono",
+    "name": "DrChrono",
+    "kind": "EHR",
+    "question": "Does DrChrono have an API?",
+    "summary": "**Yes.** DrChrono publishes its REST API reference, which covers appointments and billing. The default limit is 500 calls an hour.",
+    "start_with": "REST API",
+    "facts": {
+      "fhir_api": {
+        "status": "limited",
+        "note": "Its API terms cover FHIR APIs. We didn't check which data they return",
+        "sources": [
+          "https://app.drchrono.com/api-docs/"
+        ]
+      },
+      "other_api": {
+        "status": "documented",
+        "note": "REST API with webhooks, which tell your system when something changes",
+        "sources": [
+          "https://app.drchrono.com/api-docs/"
+        ]
+      },
+      "appointments": {
+        "status": "documented",
+        "note": "An appointments endpoint is listed",
+        "sources": [
+          "https://app.drchrono.com/api-docs/"
+        ]
+      },
+      "billing": {
+        "status": "documented",
+        "note": "Transactions, billing profiles and explanations of benefits are listed",
+        "sources": [
+          "https://app.drchrono.com/api-docs/"
+        ]
+      },
+      "bulk_export": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "ehi_export": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "scheduled_reports": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "access_approval": {
+        "status": "documented",
+        "note": "Register a developer account and accept the API terms",
+        "sources": [
+          "https://app.drchrono.com/api-docs/"
+        ]
+      },
+      "published_fees": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "developer_portal": {
+        "status": "documented",
+        "note": "Public API reference",
+        "sources": [
+          "https://app.drchrono.com/api-docs/"
+        ]
+      }
+    },
+    "quote": "By default, applications are limited to 500 calls per hour.",
+    "quote_source": "https://app.drchrono.com/api-docs/",
+    "check": "manual",
+    "look_here": [],
+    "slashdev_page": "https://slashdev.io/ehr-integrations",
+    "last_checked": "2026-12-19"
+  },
+  {
+    "id": "elation",
+    "name": "Elation Health",
+    "kind": "EHR",
+    "question": "Does Elation have an API?",
+    "summary": "**Yes, and it offers a reporting database too.** Elation's Core Developer add-on gives a practice the REST API, webhooks and a Hosted Database you can query with SQL. Elation says the Hosted Database is built for analytics.",
+    "start_with": "Hosted Database",
+    "facts": {
+      "fhir_api": {
+        "status": "documented",
+        "note": "FHIR R4, read and search only",
+        "sources": [
+          "https://help.elationhealth.com/core-developer-faq"
+        ]
+      },
+      "other_api": {
+        "status": "documented",
+        "note": "REST API 2.0, webhooks and HL7",
+        "sources": [
+          "https://help.elationhealth.com/core-developer-faq",
+          "https://help.elationhealth.com/llms.txt"
+        ]
+      },
+      "appointments": {
+        "status": "documented",
+        "note": "There is a Scheduling API",
+        "sources": [
+          "https://help.elationhealth.com/llms.txt"
+        ]
+      },
+      "billing": {
+        "status": "documented",
+        "note": "There is a Billing API. We didn't check its fields",
+        "sources": [
+          "https://help.elationhealth.com/llms.txt"
+        ]
+      },
+      "bulk_export": {
+        "status": "documented",
+        "note": "The Hosted Database, through Snowflake. Its table list is public",
+        "sources": [
+          "https://help.elationhealth.com/core-developer-access"
+        ]
+      },
+      "ehi_export": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "scheduled_reports": {
+        "status": "not_checked",
+        "note": "We didn't get to this one",
+        "sources": []
+      },
+      "access_approval": {
+        "status": "documented",
+        "note": "Free sandbox first, after signing an API agreement. Live access for your own build needs Core Developer",
+        "sources": [
+          "https://help.elationhealth.com/core-developer-faq",
+          "https://help.elationhealth.com/core-developer-access"
+        ]
+      },
+      "published_fees": {
+        "status": "limited",
+        "note": "Charged for every provider, with no per-call charges. There is a pricing page we didn't open",
+        "sources": [
+          "https://help.elationhealth.com/core-developer-faq"
+        ]
+      },
+      "developer_portal": {
+        "status": "documented",
+        "note": "Public documentation",
+        "sources": [
+          "https://help.elationhealth.com/llms.txt"
+        ]
+      }
+    },
+    "quote": "The Hosted Database is built for analytics, not for driving live workflows.",
+    "quote_source": "https://help.elationhealth.com/core-developer-faq",
+    "check": "auto",
+    "look_here": [],
+    "slashdev_page": "https://slashdev.io/ehr-integrations",
+    "last_checked": "2026-12-19"
+  }
+]
