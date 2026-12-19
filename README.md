@@ -542,10 +542,9 @@ Each system has ten facts. Each fact has a status, a short note and its sources.
 
 | If you need | Start here |
 |---|---|
-| Reports and tools on top of your EHR | [EHR integrations](https://slashdev.io/ehr-integrations) |
-| To see which ads bring in patients | [Ad to revenue attribution](https://slashdev.io/ad-revenue-attribution) |
-| Private AI on your practice data | [HIPAA-compliant AI](https://slashdev.io/hipaa-compliant-ai) |
-| A patient or clinician app | [Healthcare app development](https://slashdev.io/healthcare-app-development) |
+| Reports and tools on top of your EHR | [EHR integration for physician groups](https://slashdev.io/healthcare/ehr-integration-ecw-athenahealth-nextgen) |
+| To see which ads bring in patients | [Which marketing brings in patients](https://slashdev.io/healthcare/patient-ltv-attribution-physician-groups) |
+| HIPAA software and a signed BAA | [How we build it](https://slashdev.io/healthcare/hipaa-compliant-software-baa) |
 
 On eClinicalWorks? Start with [eClinicalWorks data access](https://slashdev.io/eclinicalworks-data-access). You can also read the [Blue Sky MD case study](https://slashdev.io/our-portfolio/blue-sky-md), or **[book a call](https://slashdev.io/book)**.
 
