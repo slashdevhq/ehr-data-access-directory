@@ -239,8 +239,8 @@
     "expect": "Slashdev",
     "check": "auto"
   },
-  "https://slashdev.io/ad-revenue-attribution": {
-    "expect": "Slashdev",
+  "https://slashdev.io/healthcare/patient-ltv-attribution-physician-groups": {
+    "expect": "Patient LTV Attribution",
     "check": "auto"
   },
   "https://slashdev.io/advancedmd-data-access": {
@@ -267,12 +267,12 @@
     "expect": "Slashdev",
     "check": "auto"
   },
-  "https://slashdev.io/ehr-integrations": {
-    "expect": "Slashdev",
+  "https://slashdev.io/healthcare/ehr-integration-ecw-athenahealth-nextgen": {
+    "expect": "Multi-EHR Data Integration Guide",
     "check": "auto"
   },
-  "https://slashdev.io/healthcare-app-development": {
-    "expect": "Slashdev",
+  "https://slashdev.io/healthcare/hipaa-compliant-software-baa": {
+    "expect": "HIPAA-Compliant Software Development",
     "check": "auto"
   },
   "https://slashdev.io/hipaa-compliant-ai": {
