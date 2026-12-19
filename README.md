@@ -62,7 +62,7 @@ It covers eClinicalWorks, athenahealth, ModMed, NextGen, Tebra, AdvancedMD, Epic
 | **Read appointments and billing from code** | The vendor's own API, not FHIR | Tebra, Open Dental, Dentrix and DrChrono for both. ModMed for appointments and charges |
 | **Build an app patients connect to** | FHIR | eClinicalWorks, ModMed, NextGen, Tebra, AdvancedMD, Epic, Oracle Health, Elation |
 | **Analyze clinical data for many patients** | FHIR bulk export | ModMed, NextGen Office, Tebra, Oracle Health |
-| **Keep a full copy, or change systems** | EHI export | eClinicalWorks, ModMed, Tebra, AdvancedMD, Epic. Not Elation on its own, because its export has no appointment history |
+| **Keep a full copy, or change systems** | EHI export | eClinicalWorks, ModMed, Tebra, AdvancedMD, Epic. Not Elation on its own, because its export has no appointment history. Tebra's page doesn't mention appointments, and eClinicalWorks' format page didn't open for us, so ask both first |
 | **Avoid building anything** | A vendor the EHR company already approved | Dentrix and Eaglesoft both point practices to approved vendors |
 
 **You often need two routes:** one export to load the history, then a report or API to keep it current.
@@ -336,7 +336,7 @@ What the vendors' own pages show:
 | **Other API** | 🟢&nbsp;Documented | REST API 2.0, webhooks and HL7 | [1](https://help.elationhealth.com/core-developer-faq), [2](https://help.elationhealth.com/llms.txt) |
 | **Appointments** | 🟢&nbsp;Documented | There is a Scheduling API | [1](https://help.elationhealth.com/llms.txt) |
 | **Billing** | 🟢&nbsp;Documented | There is a Billing API. We didn't check its fields | [1](https://help.elationhealth.com/llms.txt) |
-| **Bulk export** | 🟢&nbsp;Documented | The Hosted Database, through Snowflake, updated once a day. It has appointment, claim and payment tables, and the table list is public | [1](https://help.elationhealth.com/core-developer-access), [2](https://help.elationhealth.com/core-developer), [3](https://help.elationhealth.com/core-developer-faq) |
+| **Bulk export** | 🟢&nbsp;Documented | The Hosted Database, through Snowflake, updated once a day. Part of the paid Core Developer add-on. It has appointment tables, and billing data only for practices on Elation Billing. The table list is public | [1](https://help.elationhealth.com/core-developer-access), [2](https://help.elationhealth.com/core-developer), [3](https://help.elationhealth.com/core-developer-faq) |
 | **EHI export** | 🟡&nbsp;Limited | Elation says appointment history isn't included. It also leaves out free text in the billing notes and in the Notes and Chart Management part of patient demographics. Confidential notes are left out by default, but a practice can choose to include them in a whole-practice export. One patient at a time by an Admin user, or the whole practice by request to Elation. Files are PDF, XML or images | [1](https://help.elationhealth.com/articles/EHI-Export-Criteria) |
 | **How you get access** | 🟢&nbsp;Documented | Free sandbox first, after signing an API agreement. Live access for your own build needs Core Developer | [1](https://help.elationhealth.com/core-developer-faq), [2](https://help.elationhealth.com/core-developer-access) |
 | **Published fees** | 🟡&nbsp;Limited | Charged for every provider, with no per-call charges. There is a pricing page we didn't open | [1](https://help.elationhealth.com/core-developer-faq) |

@@ -1051,7 +1051,7 @@
       },
       "bulk_export": {
         "status": "documented",
-        "note": "The Hosted Database, through Snowflake, updated once a day. It has appointment, claim and payment tables, and the table list is public",
+        "note": "The Hosted Database, through Snowflake, updated once a day. Part of the paid Core Developer add-on. It has appointment tables, and billing data only for practices on Elation Billing. The table list is public",
         "sources": [
           "https://help.elationhealth.com/core-developer-access",
           "https://help.elationhealth.com/core-developer",
