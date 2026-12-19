@@ -26,7 +26,7 @@ Open an issue with:
 | Status | Use it when |
 |---|---|
 | `documented` | A public official page describes it. Needs a source |
-| `limited` | It exists, but only for some products or cases, or key details aren't public. Needs a source |
+| `limited` | It exists, but only for some products or cases, it leaves out key records such as appointments or billing, or key details aren't public. Needs a source |
 | `not_found` | We looked and found nothing public. Never write this up as a "no" |
 | `not_checked` | We didn't look, or the site blocked us |
 

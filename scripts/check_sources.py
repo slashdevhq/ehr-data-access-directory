@@ -8,7 +8,8 @@ ok       the page opened, and has the phrase and any quote
 manual   a PDF or a page that needs a browser. It opened, but a person has to
          look for the phrase
 blocked  a site we already know refuses scripts. Open it yourself
-failed   the page is gone, shows a block or CAPTCHA page, or lost the words
+failed   the page is gone, cut off, a block, CAPTCHA or sign-in page, or lost
+         the words
 
 A failed check does not mean the vendor changed its policy. Read the page
 before you edit the data. This script never tries to get around a block.
@@ -16,6 +17,7 @@ before you edit the data. This script never tries to get around a block.
 Usage: python3 scripts/check_sources.py
 """
 import html
+import http.client
 import json
 import pathlib
 import re
@@ -39,6 +41,10 @@ BLOCK_TEXT = ("verify you are human", "verifying you are human", "confirm you ar
 SHORT_BLOCK_TEXT = ("access denied", "403 forbidden", "request blocked", "just a moment",
                     "request access", "captcha", "too many requests")
 SHORT_PAGE = 1500
+# Titles of missing pages and sign-in pages, such as "Page not found | Acme".
+WRONG_TITLE = re.compile(r"(error )?404\b.*|(.* )?(page|file) (was |could |can )?not (be )?found.*|not found|"
+                         r"page (doesn.t|does not) exist|"
+                         r"(please )?(sign|log) ?-?in( to .*| required| page)?")
 
 
 def squash(text):
@@ -50,12 +56,22 @@ def visible(raw):
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", raw)).split())
 
 
+def page_title(raw):
+    title = re.search(r"(?is)<title[^>]*>(.*?)</title>", raw)
+    return visible(title[1]).lower() if title else ""
+
+
+def wrong_title(raw):
+    """Return the title if this is a missing page or a sign-in page."""
+    title = page_title(raw)
+    parts = re.split(r"\s+[^\w\s]+\s+|[|:]\s*", title)
+    return title if any(WRONG_TITLE.fullmatch(part.strip(" .!")) for part in parts) else ""
+
+
 def block_words(raw):
     """Return the words that show this is a block page, or an empty string."""
     text = visible(raw).lower()
-    title = re.search(r"(?is)<title[^>]*>(.*?)</title>", raw)
-    short = (visible(title[1]).lower() if title else "") + " " + (
-        text if len(text) < SHORT_PAGE else "")
+    short = page_title(raw) + " " + (text if len(text) < SHORT_PAGE else "")
     return next((words for words in BLOCK_TEXT if words in text), "") or next(
         (words for words in SHORT_BLOCK_TEXT if words in short), "")
 
@@ -81,8 +97,8 @@ def check(url, entry, quotes=(), read=fetch):
         if error.code in REFUSED:
             return ("blocked" if known_block else "failed"), f"refused this script, HTTP {error.code}"
         return "failed", f"HTTP {error.code}"
-    except OSError as error:
-        return "failed", str(error)
+    except (OSError, http.client.HTTPException) as error:
+        return "failed", f"{type(error).__name__}: {error}"
 
     if url.lower().endswith(".pdf"):
         if b"%PDF" not in body[:1024]:
@@ -92,6 +108,9 @@ def check(url, entry, quotes=(), read=fetch):
     words = block_words(raw)
     if words:
         return ("blocked" if known_block else "failed"), f"block page: \"{words}\""
+    title = wrong_title(raw)
+    if title:
+        return "failed", f"missing or sign-in page: \"{title}\""
     if known_block:
         return "manual", "this used to be blocked and now opens. Read it and add a phrase"
     if entry["check"] == "manual":

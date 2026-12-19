@@ -207,15 +207,15 @@
         ]
       },
       "bulk_export": {
-        "status": "documented",
-        "note": "The certified API exports 25 types of record for all patients. Appointments and charges aren't among them",
+        "status": "limited",
+        "note": "The certified API exports 25 types of record for all patients. The list has no appointments, charges or payments. Document records are on it",
         "sources": [
           "https://portal.api.modmed.com/reference/post_export"
         ]
       },
       "ehi_export": {
         "status": "documented",
-        "note": "One patient from inside EMA. All patients through a support case, as CSV files plus PDFs of visits",
+        "note": "One patient from inside EMA. All patients through a support case. CSV files, with visits as PDFs and other files in the format they were stored in. These pages don't say what's left out, so ask about appointments and billing. Custom exports may cost extra",
         "sources": [
           "https://www.modmed.com/onc-certification/",
           "https://www.modmed.com/wp-content/uploads/2025/02/crp-12146-EMA-Mandatory-Disclosures-Feb-25-Update-FINAL.pdf"
@@ -298,7 +298,7 @@
       },
       "bulk_export": {
         "status": "limited",
-        "note": "Office has a Bulk FHIR API, limited to one request per patient per week. We found no bulk API described for Enterprise",
+        "note": "Office has a Bulk FHIR API for USCDI data, the federal core set of mostly clinical records. The limit is one request per patient per week. We found no bulk API described for Enterprise",
         "sources": [
           "https://www.nextgen.com/api",
           "https://www.nextgen.com/api/regulatory-ngo"
@@ -390,8 +390,8 @@
         ]
       },
       "bulk_export": {
-        "status": "documented",
-        "note": "Backend FHIR apps can make approved bulk transfers. You can also export clinical summaries and documents in bulk",
+        "status": "limited",
+        "note": "Clinical data only. The built-in export gives a summary of care file and documents for patients seen by the providers and in the dates you pick. The page doesn't mention appointments or billing. Backend FHIR apps can also make approved bulk transfers",
         "sources": [
           "https://www.tebra.com/wp-content/uploads/2025/05/Tebra-FHIR-API-User-Guide.pdf",
           "https://helpme.tebra.com/Platform/Practice_Settings/Data_Management/Export_Patient_Clinical_Data"
@@ -399,7 +399,7 @@
       },
       "ehi_export": {
         "status": "documented",
-        "note": "One patient or all of them, with no developer help. Clinical records as C-CDA files, claims and billing as PDFs",
+        "note": "One patient or all of them, with no developer help. Clinical records as C-CDA files, claims and billing as PDFs, and uploaded documents in their original format. The page doesn't mention appointments",
         "sources": [
           "https://www.tebra.com/tebra-resources/macra-mips"
         ]
@@ -481,7 +481,7 @@
       },
       "bulk_export": {
         "status": "documented",
-        "note": "ODBC for a full copy and then changes only, or a Data Export as a Microsoft Access file",
+        "note": "ODBC for a full copy and then changes only. Or a Data Export as a Microsoft Access file, with patient details, appointments, charges and payments. Clinical records and scanned images are separate exports",
         "sources": [
           "https://www.advancedmd.com/group-practice/developer-solutions/",
           "https://www.advancedmd.com/medical-office-software/data-export/"
@@ -489,7 +489,7 @@
       },
       "ehi_export": {
         "status": "documented",
-        "note": "One patient at any time. The bulk options are listed as needing developer assistance",
+        "note": "No single file has everything. For one patient, you run separate reports for billing, visits and the chart. For all patients, there are three exports: practice management, clinical data, and scanned documents and images. The last two need AdvancedMD's help",
         "sources": [
           "https://www.advancedmd.com/medical-office-software/data-export/"
         ]
@@ -825,7 +825,7 @@
       },
       "ehi_export": {
         "status": "documented",
-        "note": "A manual, one-time export as tab-separated files, with a public index of the tables",
+        "note": "A manual, one-time export as tab-separated files, with a public index of the tables. Images and rich text documents may not be in the tables, but come as a separate download. What's included depends on the health system's setup",
         "sources": [
           "https://open.epic.com/EHITables"
         ]
@@ -893,8 +893,8 @@
         "sources": []
       },
       "bulk_export": {
-        "status": "documented",
-        "note": "Bulk export for a group of patients, aimed at clinical data",
+        "status": "limited",
+        "note": "Core clinical data, for a group or a list of patients. Oracle says its Patient Export can't export all patients at once",
         "sources": [
           "https://docs.oracle.com/en/industries/health/millennium-platform-apis/mfbda/bulk_data_access.html"
         ]
@@ -1051,14 +1051,16 @@
       },
       "bulk_export": {
         "status": "documented",
-        "note": "The Hosted Database, through Snowflake. Its table list is public",
+        "note": "The Hosted Database, through Snowflake, updated once a day. It has appointment, claim and payment tables, and the table list is public",
         "sources": [
-          "https://help.elationhealth.com/core-developer-access"
+          "https://help.elationhealth.com/core-developer-access",
+          "https://help.elationhealth.com/core-developer",
+          "https://help.elationhealth.com/core-developer-faq"
         ]
       },
       "ehi_export": {
-        "status": "documented",
-        "note": "One patient at a time by an Admin user, or the whole practice by request to Elation. Files are PDF, XML or images. Custom reports may cost extra",
+        "status": "limited",
+        "note": "Elation says appointment history isn't included. It also leaves out free text in the billing notes and in the Notes and Chart Management part of patient demographics. Confidential notes are left out by default, but a practice can choose to include them in a whole-practice export. One patient at a time by an Admin user, or the whole practice by request to Elation. Files are PDF, XML or images",
         "sources": [
           "https://help.elationhealth.com/articles/EHI-Export-Criteria"
         ]

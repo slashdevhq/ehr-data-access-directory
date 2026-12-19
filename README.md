@@ -17,7 +17,7 @@ It covers eClinicalWorks, athenahealth, ModMed, NextGen, Tebra, AdvancedMD, Epic
 | Mark | What it means |
 |---|---|
 | 🟢&nbsp;Documented | The vendor describes it on a public page we opened |
-| 🟡&nbsp;Limited | It exists, but only for some products or cases, or key details aren't public |
+| 🟡&nbsp;Limited | It exists, but only for some products or cases, it leaves out key records, or key details aren't public |
 | ⚪&nbsp;Not&nbsp;found | We looked and found nothing public. **This is not a no** |
 | ➖&nbsp;Not&nbsp;checked | We didn't get to it, or the vendor's site blocked our visit. **This is not a no either** |
 
@@ -28,14 +28,14 @@ It covers eClinicalWorks, athenahealth, ModMed, NextGen, Tebra, AdvancedMD, Epic
 |---|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
 | **[eClinicalWorks](#does-eclinicalworks-have-an-api)** | 🟢 | 🟢 | 🟢 | 🟢 | 🟡 | 🟡 | 🟢 | 🟡 |
 | **[athenahealth](#does-athenahealth-have-an-api)** | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |
-| **[ModMed](#does-modmed-have-an-api)** | 🟢 | 🟢 | 🟢 | 🟡 | 🟢 | 🟢 | 🟢 | 🟡 |
+| **[ModMed](#does-modmed-have-an-api)** | 🟢 | 🟢 | 🟢 | 🟡 | 🟡 | 🟢 | 🟢 | 🟡 |
 | **[NextGen](#does-nextgen-have-an-api)** | 🟢 | 🟢 | 🟡 | 🟡 | 🟡 | ➖ | ➖ | 🟢 |
-| **[Tebra (formerly Kareo)](#does-tebra-have-an-api)** | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | 🟡 | 🟡 |
+| **[Tebra (formerly Kareo)](#does-tebra-have-an-api)** | 🟢 | 🟢 | 🟢 | 🟢 | 🟡 | 🟢 | 🟡 | 🟡 |
 | **[AdvancedMD](#does-advancedmd-have-an-api)** | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | 🟡 |
 | **[Epic](#does-epic-have-an-api)** | 🟢 | 🟢 | ➖ | ➖ | 🟡 | 🟢 | ➖ | 🟡 |
-| **[Oracle Health (formerly Cerner)](#does-oracle-health-have-an-api)** | 🟢 | ➖ | ➖ | ➖ | 🟢 | ➖ | ➖ | ➖ |
+| **[Oracle Health (formerly Cerner)](#does-oracle-health-have-an-api)** | 🟢 | ➖ | ➖ | ➖ | 🟡 | ➖ | ➖ | ➖ |
 | **[DrChrono](#does-drchrono-have-an-api)** | 🟡 | 🟢 | 🟢 | 🟢 | ➖ | ➖ | ➖ | ➖ |
-| **[Elation Health](#does-elation-have-an-api)** | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | ➖ | 🟡 |
+| **[Elation Health](#does-elation-have-an-api)** | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | 🟡 | ➖ | 🟡 |
 <!-- /quick:EHR -->
 
 ### Dental
@@ -62,7 +62,7 @@ It covers eClinicalWorks, athenahealth, ModMed, NextGen, Tebra, AdvancedMD, Epic
 | **Read appointments and billing from code** | The vendor's own API, not FHIR | Tebra, Open Dental, Dentrix and DrChrono for both. ModMed for appointments and charges |
 | **Build an app patients connect to** | FHIR | eClinicalWorks, ModMed, NextGen, Tebra, AdvancedMD, Epic, Oracle Health, Elation |
 | **Analyze clinical data for many patients** | FHIR bulk export | ModMed, NextGen Office, Tebra, Oracle Health |
-| **Keep a full copy, or change systems** | EHI export | eClinicalWorks, ModMed, Tebra, AdvancedMD, Epic, Elation |
+| **Keep a full copy, or change systems** | EHI export | eClinicalWorks, ModMed, Tebra, AdvancedMD, Epic. Not Elation on its own, because its export has no appointment history |
 | **Avoid building anything** | A vendor the EHR company already approved | Dentrix and Eaglesoft both point practices to approved vendors |
 
 **You often need two routes:** one export to load the history, then a report or API to keep it current.
@@ -95,6 +95,8 @@ What the vendors' own pages show:
 - **One patient:** a user you've authorized can create the export at any time, without help from the vendor.
 - **The whole practice:** the vendor may need to help. The rule sets no deadline in days, so ask for a date in writing.
 - **Format:** "electronic and in a computable format", with a public link that explains it. The vendor picks the format, so two EHRs can send you very different files.
+
+**"Export" doesn't always mean everything.** Elation says its export [has no appointment history](https://help.elationhealth.com/articles/EHI-Export-Criteria). AdvancedMD splits its data [across several exports](https://www.advancedmd.com/medical-office-software/data-export/). Before you cancel a system, ask in writing about appointments, billing, notes and images, then open the files and check.
 
 **It's good for** loading history, keeping your own copy or changing systems. **It's a poor fit for** a daily dashboard, because it's a full copy each time.
 
@@ -160,8 +162,8 @@ What the vendors' own pages show:
 | **Other API** | 🟢&nbsp;Documented | EMA Proprietary API: create, read, search and update | [1](https://portal.api.modmed.com/), [2](https://portal.api.modmed.com/docs/ema-proprietary-api) |
 | **Appointments** | 🟢&nbsp;Documented | In the Proprietary API. They aren't on the certified bulk export's list | [1](https://portal.api.modmed.com/reference/get_fhir-v2-appointment), [2](https://portal.api.modmed.com/reference/post_export) |
 | **Billing** | 🟡&nbsp;Limited | Charges are in the Proprietary API. We found no payments or claims in its public list | [1](https://portal.api.modmed.com/reference/chargesfinancial) |
-| **Bulk export** | 🟢&nbsp;Documented | The certified API exports 25 types of record for all patients. Appointments and charges aren't among them | [1](https://portal.api.modmed.com/reference/post_export) |
-| **EHI export** | 🟢&nbsp;Documented | One patient from inside EMA. All patients through a support case, as CSV files plus PDFs of visits | [1](https://www.modmed.com/onc-certification/), [2](https://www.modmed.com/wp-content/uploads/2025/02/crp-12146-EMA-Mandatory-Disclosures-Feb-25-Update-FINAL.pdf) |
+| **Bulk export** | 🟡&nbsp;Limited | The certified API exports 25 types of record for all patients. The list has no appointments, charges or payments. Document records are on it | [1](https://portal.api.modmed.com/reference/post_export) |
+| **EHI export** | 🟢&nbsp;Documented | One patient from inside EMA. All patients through a support case. CSV files, with visits as PDFs and other files in the format they were stored in. These pages don't say what's left out, so ask about appointments and billing. Custom exports may cost extra | [1](https://www.modmed.com/onc-certification/), [2](https://www.modmed.com/wp-content/uploads/2025/02/crp-12146-EMA-Mandatory-Disclosures-Feb-25-Update-FINAL.pdf) |
 | **Scheduled reports** | 🟢&nbsp;Documented | ModMed AI Analytics can send scheduled PDF or Excel reports to people you choose | [1](https://www.modmed.com/press-release/modmed-launches-new-modmed-ai-analytics-at-momentum-2026/) |
 | **How you get access** | 🟢&nbsp;Documented | Certified: register the app, then a practice admin adds its client ID for bulk access. Proprietary: request developer tools | [1](https://portal.api.modmed.com/docs/register-to-become-a-modmed-certified-fhir-api-vendor), [2](https://portal.api.modmed.com/docs/ema-proprietary-api) |
 | **Published fees** | 🟡&nbsp;Limited | No fee for the certified API or the standard EHI export. The Proprietary API has a fee, but we found no amount | [1](https://www.modmed.com/wp-content/uploads/2025/02/crp-12146-EMA-Mandatory-Disclosures-Feb-25-Update-FINAL.pdf) |
@@ -187,7 +189,7 @@ What the vendors' own pages show:
 | **Other API** | 🟢&nbsp;Documented | Enterprise only: a REST API with more than 800 routes, some of which can write data | [1](https://www.nextgen.com/api) |
 | **Appointments** | 🟡&nbsp;Limited | NextGen says its Enterprise APIs cover practice management data. Its public documentation covers USCDI data, the federal core set of mostly clinical records, and we found no appointments in it. You get the full documentation after sending NextGen your developer details | [1](https://www.nextgen.com/api), [2](https://www.nextgen.com/api/enterprise-uscdi-documentation) |
 | **Billing** | 🟡&nbsp;Limited | Same as appointments. The public documentation has a few billing codes, but we found no charge or payment records in it | [1](https://www.nextgen.com/api), [2](https://www.nextgen.com/api/enterprise-uscdi-documentation) |
-| **Bulk export** | 🟡&nbsp;Limited | Office has a Bulk FHIR API, limited to one request per patient per week. We found no bulk API described for Enterprise | [1](https://www.nextgen.com/api), [2](https://www.nextgen.com/api/regulatory-ngo) |
+| **Bulk export** | 🟡&nbsp;Limited | Office has a Bulk FHIR API for USCDI data, the federal core set of mostly clinical records. The limit is one request per patient per week. We found no bulk API described for Enterprise | [1](https://www.nextgen.com/api), [2](https://www.nextgen.com/api/regulatory-ngo) |
 | **How you get access** | 🟢&nbsp;Documented | Enterprise: submit the onboarding form, sign API terms and test before going live. Office: contact the API team | [1](https://www.nextgen.com/api), [2](https://www.nextgen.com/api/regulatory-nge), [3](https://www.nextgen.com/api/regulatory-ngo) |
 | **Published fees** | 🟢&nbsp;Documented | Office, per vendor per practice: Smart App Launch is $2,400 once plus $50 a month, and bulk FHIR is $2,400 once plus $100 a month. Enterprise: free for patient apps and for a client's own apps, variable for vendors | [1](https://www.nextgen.com/api/regulatory-ngo), [2](https://www.nextgen.com/api/regulatory-nge), [3](https://www.nextgen.com/developer-program) |
 | **Developer pages** | 🟢&nbsp;Documented | Public Enterprise API documentation for USCDI data, and public FHIR documentation. Full Enterprise documentation comes after you send your developer details | [1](https://www.nextgen.com/api), [2](https://www.nextgen.com/api/enterprise-uscdi-documentation) |
@@ -216,8 +218,8 @@ What the vendors' own pages show:
 | **Other API** | 🟢&nbsp;Documented | SOAP API. Tebra says it has no HL7 messaging, and doesn't push data out | [1](https://helpme.tebra.com/Tebra_PM/12_API_and_Integration) |
 | **Appointments** | 🟢&nbsp;Documented | Read, create and delete through the SOAP API | [1](https://helpme.tebra.com/Tebra_PM/12_API_and_Integration) |
 | **Billing** | 🟢&nbsp;Documented | Read charges, payments and transactions through the SOAP API | [1](https://helpme.tebra.com/Tebra_PM/12_API_and_Integration) |
-| **Bulk export** | 🟢&nbsp;Documented | Backend FHIR apps can make approved bulk transfers. You can also export clinical summaries and documents in bulk | [1](https://www.tebra.com/wp-content/uploads/2025/05/Tebra-FHIR-API-User-Guide.pdf), [2](https://helpme.tebra.com/Platform/Practice_Settings/Data_Management/Export_Patient_Clinical_Data) |
-| **EHI export** | 🟢&nbsp;Documented | One patient or all of them, with no developer help. Clinical records as C-CDA files, claims and billing as PDFs | [1](https://www.tebra.com/tebra-resources/macra-mips) |
+| **Bulk export** | 🟡&nbsp;Limited | Clinical data only. The built-in export gives a summary of care file and documents for patients seen by the providers and in the dates you pick. The page doesn't mention appointments or billing. Backend FHIR apps can also make approved bulk transfers | [1](https://www.tebra.com/wp-content/uploads/2025/05/Tebra-FHIR-API-User-Guide.pdf), [2](https://helpme.tebra.com/Platform/Practice_Settings/Data_Management/Export_Patient_Clinical_Data) |
+| **EHI export** | 🟢&nbsp;Documented | One patient or all of them, with no developer help. Clinical records as C-CDA files, claims and billing as PDFs, and uploaded documents in their original format. The page doesn't mention appointments | [1](https://www.tebra.com/tebra-resources/macra-mips) |
 | **Scheduled reports** | 🟡&nbsp;Limited | Clinical exports can repeat weekly or monthly. We found no scheduled appointment or billing reports | [1](https://helpme.tebra.com/Platform/Practice_Settings/Data_Management/Export_Patient_Clinical_Data) |
 | **How you get access** | 🟢&nbsp;Documented | SOAP: your system administrator creates a customer key. FHIR backend apps: Customer Care turns it on for the practice | [1](https://helpme.tebra.com/Tebra_PM/12_API_and_Integration), [2](https://www.tebra.com/wp-content/uploads/2025/05/Tebra-FHIR-API-User-Guide.pdf) |
 | **Published fees** | 🟡&nbsp;Limited | No fee for patient FHIR apps. Clinician and bulk apps cost extra, but we found no amounts, or any fee stated for SOAP | [1](https://www.tebra.com/wp-content/uploads/2025/05/Tebra-FHIR-API-User-Guide.pdf) |
@@ -243,8 +245,8 @@ What the vendors' own pages show:
 | **Other API** | 🟢&nbsp;Documented | Connect APIs in XML-RPC and REST formats, plus ODBC | [1](https://www.advancedmd.com/group-practice/developer-solutions/) |
 | **Appointments** | 🟢&nbsp;Documented | Connect APIs list appointment scheduling as a use. The Data Export can include appointments | [1](https://www.advancedmd.com/group-practice/developer-solutions/), [2](https://www.advancedmd.com/medical-office-software/data-export/) |
 | **Billing** | 🟢&nbsp;Documented | The Data Export includes charges, payments and write-offs | [1](https://www.advancedmd.com/medical-office-software/data-export/) |
-| **Bulk export** | 🟢&nbsp;Documented | ODBC for a full copy and then changes only, or a Data Export as a Microsoft Access file | [1](https://www.advancedmd.com/group-practice/developer-solutions/), [2](https://www.advancedmd.com/medical-office-software/data-export/) |
-| **EHI export** | 🟢&nbsp;Documented | One patient at any time. The bulk options are listed as needing developer assistance | [1](https://www.advancedmd.com/medical-office-software/data-export/) |
+| **Bulk export** | 🟢&nbsp;Documented | ODBC for a full copy and then changes only. Or a Data Export as a Microsoft Access file, with patient details, appointments, charges and payments. Clinical records and scanned images are separate exports | [1](https://www.advancedmd.com/group-practice/developer-solutions/), [2](https://www.advancedmd.com/medical-office-software/data-export/) |
+| **EHI export** | 🟢&nbsp;Documented | No single file has everything. For one patient, you run separate reports for billing, visits and the chart. For all patients, there are three exports: practice management, clinical data, and scanned documents and images. The last two need AdvancedMD's help | [1](https://www.advancedmd.com/medical-office-software/data-export/) |
 | **Scheduled reports** | 🟢&nbsp;Documented | The standard Report Center can run key reports on a schedule | [1](https://www.advancedmd.com/learn/practice-management-demo/) |
 | **How you get access** | 🟢&nbsp;Documented | Sign a developer agreement, build in the sandbox, then show the integration working to get live access | [1](https://www.advancedmd.com/group-practice/developer-solutions/) |
 | **Published fees** | 🟡&nbsp;Limited | No fee for FHIR, or for EHI export of one patient or when changing EHR. Other exports may cost extra. Connect API fees apply, but we found no amounts | [1](https://info.advancedmd.com/rs/332-PCG-555/images/advancedmd-sheet-costsLimitationDisclosure.pdf), [2](https://www.advancedmd.com/group-practice/developer-solutions/) |
@@ -269,7 +271,7 @@ What the vendors' own pages show:
 | **FHIR API** | 🟢&nbsp;Documented | FHIR R4, including USCDI v5 data from the August 2026 release | [1](https://open.epic.com/) |
 | **Other API** | 🟢&nbsp;Documented | Web services and standard interfaces as well as FHIR | [1](https://open.epic.com/) |
 | **Bulk export** | 🟡&nbsp;Limited | Epic points to FHIR bulk data access as an option. We didn't check its limits | [1](https://open.epic.com/EHITables) |
-| **EHI export** | 🟢&nbsp;Documented | A manual, one-time export as tab-separated files, with a public index of the tables | [1](https://open.epic.com/EHITables) |
+| **EHI export** | 🟢&nbsp;Documented | A manual, one-time export as tab-separated files, with a public index of the tables. Images and rich text documents may not be in the tables, but come as a separate download. What's included depends on the health system's setup | [1](https://open.epic.com/EHITables) |
 | **Published fees** | 🟡&nbsp;Limited | More than 750 APIs and interfaces at no cost. We didn't check what paid programs cost | [1](https://open.epic.com/) |
 | **Developer pages** | 🟢&nbsp;Documented | Public specifications, playbooks and app templates | [1](https://open.epic.com/) |
 
@@ -288,7 +290,7 @@ What the vendors' own pages show:
 | What | Public? | What we found | Source |
 |---|---|---|---|
 | **FHIR API** | 🟢&nbsp;Documented | FHIR R4 on the Millennium platform | [1](https://docs.oracle.com/en/industries/health/millennium-platform-apis/) |
-| **Bulk export** | 🟢&nbsp;Documented | Bulk export for a group of patients, aimed at clinical data | [1](https://docs.oracle.com/en/industries/health/millennium-platform-apis/mfbda/bulk_data_access.html) |
+| **Bulk export** | 🟡&nbsp;Limited | Core clinical data, for a group or a list of patients. Oracle says its Patient Export can't export all patients at once | [1](https://docs.oracle.com/en/industries/health/millennium-platform-apis/mfbda/bulk_data_access.html) |
 | **Developer pages** | 🟢&nbsp;Documented | Public documentation, with open and secure sandboxes | [1](https://docs.oracle.com/en/industries/health/millennium-platform-apis/) |
 
 **Not checked:** Other API; Appointments; Billing; EHI export; Scheduled reports; How you get access; Published fees (Oracle has a page on API access and fees that we didn't open).
@@ -334,8 +336,8 @@ What the vendors' own pages show:
 | **Other API** | 🟢&nbsp;Documented | REST API 2.0, webhooks and HL7 | [1](https://help.elationhealth.com/core-developer-faq), [2](https://help.elationhealth.com/llms.txt) |
 | **Appointments** | 🟢&nbsp;Documented | There is a Scheduling API | [1](https://help.elationhealth.com/llms.txt) |
 | **Billing** | 🟢&nbsp;Documented | There is a Billing API. We didn't check its fields | [1](https://help.elationhealth.com/llms.txt) |
-| **Bulk export** | 🟢&nbsp;Documented | The Hosted Database, through Snowflake. Its table list is public | [1](https://help.elationhealth.com/core-developer-access) |
-| **EHI export** | 🟢&nbsp;Documented | One patient at a time by an Admin user, or the whole practice by request to Elation. Files are PDF, XML or images. Custom reports may cost extra | [1](https://help.elationhealth.com/articles/EHI-Export-Criteria) |
+| **Bulk export** | 🟢&nbsp;Documented | The Hosted Database, through Snowflake, updated once a day. It has appointment, claim and payment tables, and the table list is public | [1](https://help.elationhealth.com/core-developer-access), [2](https://help.elationhealth.com/core-developer), [3](https://help.elationhealth.com/core-developer-faq) |
+| **EHI export** | 🟡&nbsp;Limited | Elation says appointment history isn't included. It also leaves out free text in the billing notes and in the Notes and Chart Management part of patient demographics. Confidential notes are left out by default, but a practice can choose to include them in a whole-practice export. One patient at a time by an Admin user, or the whole practice by request to Elation. Files are PDF, XML or images | [1](https://help.elationhealth.com/articles/EHI-Export-Criteria) |
 | **How you get access** | 🟢&nbsp;Documented | Free sandbox first, after signing an API agreement. Live access for your own build needs Core Developer | [1](https://help.elationhealth.com/core-developer-faq), [2](https://help.elationhealth.com/core-developer-access) |
 | **Published fees** | 🟡&nbsp;Limited | Charged for every provider, with no per-call charges. There is a pricing page we didn't open | [1](https://help.elationhealth.com/core-developer-faq) |
 | **Developer pages** | 🟢&nbsp;Documented | Public documentation | [1](https://help.elationhealth.com/llms.txt) |

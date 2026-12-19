@@ -184,7 +184,7 @@
     "check": "auto"
   },
   "https://docs.oracle.com/en/industries/health/millennium-platform-apis/mfbda/bulk_data_access.html": {
-    "expect": "supports the Group Export operation",
+    "expect": "does not support an export of all patients",
     "check": "auto"
   },
   "https://app.drchrono.com/api-docs/": {
@@ -204,7 +204,7 @@
     "check": "auto"
   },
   "https://help.elationhealth.com/articles/EHI-Export-Criteria": {
-    "expect": "To export EHI data for a single patient",
+    "expect": "No, appointment history is not currently included in the EHI export",
     "check": "auto"
   },
   "https://www.athenahealth.com/developer-portal": {
@@ -297,6 +297,10 @@
   },
   "https://slashdev.io/tebra-data-access": {
     "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://help.elationhealth.com/core-developer": {
+    "expect": "Quantify no-shows, gaps, and provider utilization",
     "check": "auto"
   }
 }

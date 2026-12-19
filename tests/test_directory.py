@@ -1,6 +1,7 @@
 """Run with: python3 -m unittest discover -s tests"""
 import copy
 import datetime
+import http.client
 import io
 import json
 import pathlib
@@ -154,6 +155,25 @@ class SourceCheckTest(unittest.TestCase):
         url = self.url + "/guide.pdf"
         self.assertEqual(self.run_check("<p>SOAP-based service</p>", url=url), "failed")
         self.assertEqual(self.run_check("%PDF-1.7", url=url), "manual")
+
+    def test_missing_and_sign_in_pages_fail(self):
+        for title in ("Page not found", "Page Not Found | Acme", "404 - Acme", "Acme - 404 Not Found",
+                      "Sign in", "Acme | Log In", "Login", "Sign in to your account"):
+            page = self.real.replace("API help", title)
+            for check in ("auto", "manual", "blocked"):
+                self.assertEqual(self.run_check(page, {**self.auto, "check": check}), "failed", title)
+
+    def test_normal_titles_pass(self):
+        for title in ("API help", "How to set up patient sign in", "Login options for developers | Acme",
+                      "Fix a 404 error"):
+            self.assertEqual(self.run_check(self.real.replace("API help", title)), "ok", title)
+
+    def test_a_cut_off_page_fails_without_a_crash(self):
+        for error in (http.client.IncompleteRead(b"half"), http.client.BadStatusLine("x"),
+                      ConnectionResetError("reset"), TimeoutError("slow")):
+            def read(url, error=error):
+                raise error
+            self.assertEqual(check_sources.check(self.url, self.auto, (), read)[0], "failed")
 
     def test_only_known_blocks_are_allowed(self):
         self.assertEqual(self.refuse(403, self.auto), "failed")
