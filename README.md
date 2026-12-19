@@ -1,4 +1,4 @@
-<a href="https://slashdev.io/ehr-integrations"><img src="assets/banner.jpg" alt="Does your EHR have an API? Public data access routes for 13 EHR and dental systems: APIs, exports, reports and fees, with official sources. By Slashdev" width="100%"></a>
+<a href="https://slashdev.io/healthcare/ehr-integration-ecw-athenahealth-nextgen"><img src="assets/banner.jpg" alt="Does your EHR have an API? Public data access routes for 13 EHR and dental systems: APIs, exports, reports and fees, with official sources. By Slashdev" width="100%"></a>
 
 # EHR API directory: how to get data out of 13 EHR and dental systems
 
