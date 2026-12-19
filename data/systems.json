@@ -71,7 +71,7 @@
         "note": "Certified FHIR APIs are free for now, with 30 days' notice of any fee. The Scheduling API needs a pricing agreement, and we found no amounts",
         "sources": [
           "https://www.eclinicalworks.com/resources/certified-ehr-technology/",
-          "https://connect4.healow.com/apps/jsp/dev/r4/gettingStarted.jsp"
+          "https://connect4.healow.com/apps/jsp/dev/devHome.jsp"
         ]
       },
       "developer_portal": {
@@ -282,16 +282,18 @@
       },
       "appointments": {
         "status": "limited",
-        "note": "NextGen says its Enterprise APIs cover practice management data. The full list of routes is only open to approved developers",
+        "note": "NextGen says its Enterprise APIs cover practice management data. Its public documentation covers USCDI data, the federal core set of mostly clinical records, and we found no appointments in it. You get the full documentation after sending NextGen your developer details",
         "sources": [
-          "https://www.nextgen.com/api"
+          "https://www.nextgen.com/api",
+          "https://www.nextgen.com/api/enterprise-uscdi-documentation"
         ]
       },
       "billing": {
         "status": "limited",
-        "note": "Same as appointments: practice management data is covered, but the detail isn't public",
+        "note": "Same as appointments. The public documentation has a few billing codes, but we found no charge or payment records in it",
         "sources": [
-          "https://www.nextgen.com/api"
+          "https://www.nextgen.com/api",
+          "https://www.nextgen.com/api/enterprise-uscdi-documentation"
         ]
       },
       "bulk_export": {
@@ -323,18 +325,19 @@
       },
       "published_fees": {
         "status": "documented",
-        "note": "Office bulk: $2,400 once plus $100 a month, per vendor per practice. Enterprise: free for patient apps and for a client's own apps, variable for vendors",
+        "note": "Office, per vendor per practice: Smart App Launch is $2,400 once plus $50 a month, and bulk FHIR is $2,400 once plus $100 a month. Enterprise: free for patient apps and for a client's own apps, variable for vendors",
         "sources": [
           "https://www.nextgen.com/api/regulatory-ngo",
-          "https://www.nextgen.com/api/regulatory-nge"
+          "https://www.nextgen.com/api/regulatory-nge",
+          "https://www.nextgen.com/developer-program"
         ]
       },
       "developer_portal": {
         "status": "documented",
-        "note": "Public overview. Full Enterprise documentation comes after you apply",
+        "note": "Public Enterprise API documentation for USCDI data, and public FHIR documentation. Full Enterprise documentation comes after you send your developer details",
         "sources": [
           "https://www.nextgen.com/api",
-          "https://www.nextgen.com/developer-program"
+          "https://www.nextgen.com/api/enterprise-uscdi-documentation"
         ]
       }
     },
@@ -343,7 +346,7 @@
     "check": "auto",
     "look_here": [
       [
-        "Extract Patient EHI (NextGen Enterprise help)",
+        "NextGen Enterprise help page on extracting patient EHI, which didn't load for us",
         "https://docs.nextgen.com/en-US/file-maintenance-help-for-nextgenc2ae-enterprise-3270135/extract-patient-ehi-290684"
       ]
     ],
@@ -932,77 +935,6 @@
     "last_checked": "2026-12-19"
   },
   {
-    "id": "veradigm",
-    "name": "Veradigm (formerly Allscripts)",
-    "kind": "EHR",
-    "question": "Does Veradigm have an API?",
-    "summary": "**We couldn't check.** Veradigm's developer site refused our automated visit. That says nothing about what it offers.",
-    "start_with": null,
-    "facts": {
-      "fhir_api": {
-        "status": "not_checked",
-        "note": "Veradigm's developer site blocked our visit",
-        "sources": []
-      },
-      "other_api": {
-        "status": "not_checked",
-        "note": "Veradigm's developer site blocked our visit",
-        "sources": []
-      },
-      "appointments": {
-        "status": "not_checked",
-        "note": "Veradigm's developer site blocked our visit",
-        "sources": []
-      },
-      "billing": {
-        "status": "not_checked",
-        "note": "Veradigm's developer site blocked our visit",
-        "sources": []
-      },
-      "bulk_export": {
-        "status": "not_checked",
-        "note": "Veradigm's developer site blocked our visit",
-        "sources": []
-      },
-      "ehi_export": {
-        "status": "not_checked",
-        "note": "Veradigm's developer site blocked our visit",
-        "sources": []
-      },
-      "scheduled_reports": {
-        "status": "not_checked",
-        "note": "Veradigm's developer site blocked our visit",
-        "sources": []
-      },
-      "access_approval": {
-        "status": "not_checked",
-        "note": "Veradigm's developer site blocked our visit",
-        "sources": []
-      },
-      "published_fees": {
-        "status": "not_checked",
-        "note": "Veradigm's developer site blocked our visit",
-        "sources": []
-      },
-      "developer_portal": {
-        "status": "not_checked",
-        "note": "Veradigm's developer site blocked our visit",
-        "sources": []
-      }
-    },
-    "quote": "",
-    "quote_source": "",
-    "check": "none",
-    "look_here": [
-      [
-        "Veradigm developer site",
-        "https://developer.veradigm.com/"
-      ]
-    ],
-    "slashdev_page": "https://slashdev.io/ehr-integrations",
-    "last_checked": "2026-12-19"
-  },
-  {
     "id": "drchrono",
     "name": "DrChrono",
     "kind": "EHR",
@@ -1125,9 +1057,11 @@
         ]
       },
       "ehi_export": {
-        "status": "not_checked",
-        "note": "We didn't get to this one",
-        "sources": []
+        "status": "documented",
+        "note": "One patient at a time by an Admin user, or the whole practice by request to Elation. Files are PDF, XML or images. Custom reports may cost extra",
+        "sources": [
+          "https://help.elationhealth.com/articles/EHI-Export-Criteria"
+        ]
       },
       "scheduled_reports": {
         "status": "not_checked",

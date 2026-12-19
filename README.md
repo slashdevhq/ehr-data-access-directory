@@ -1,10 +1,10 @@
-<a href="https://slashdev.io/ehr-integrations"><img src="assets/banner.jpg" alt="Does your EHR have an API? Public data access routes for 14 EHR and dental systems: APIs, exports, reports and fees, with official sources. By Slashdev" width="100%"></a>
+<a href="https://slashdev.io/ehr-integrations"><img src="assets/banner.jpg" alt="Does your EHR have an API? Public data access routes for 13 EHR and dental systems: APIs, exports, reports and fees, with official sources. By Slashdev" width="100%"></a>
 
-# EHR API directory: how to get data out of 14 EHR and dental systems
+# EHR API directory: how to get data out of 13 EHR and dental systems
 
 **Most of the big EHR and dental systems have an API, but the API that is free is often not the one with your appointments and billing.** This directory shows what each vendor documents in public, who approves access, what it costs where a price is published, and which route to try first.
 
-It covers eClinicalWorks, athenahealth, ModMed, NextGen, Tebra, AdvancedMD, Epic, Oracle Health, Veradigm, DrChrono and Elation, plus the dental systems Dentrix, Open Dental and Eaglesoft.
+It covers eClinicalWorks, athenahealth, ModMed, NextGen, Tebra, AdvancedMD, Epic, Oracle Health, DrChrono and Elation, plus the dental systems Dentrix, Open Dental and Eaglesoft.
 
 **Last checked: December 19, 2026.** Slashdev is an independent company. We are not affiliated with, sponsored by or endorsed by any vendor listed here. The order is not a ranking.
 
@@ -34,9 +34,8 @@ It covers eClinicalWorks, athenahealth, ModMed, NextGen, Tebra, AdvancedMD, Epic
 | **[AdvancedMD](#does-advancedmd-have-an-api)** | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | 🟡 |
 | **[Epic](#does-epic-have-an-api)** | 🟢 | 🟢 | ➖ | ➖ | 🟡 | 🟢 | ➖ | 🟡 |
 | **[Oracle Health (formerly Cerner)](#does-oracle-health-have-an-api)** | 🟢 | ➖ | ➖ | ➖ | 🟢 | ➖ | ➖ | ➖ |
-| **[Veradigm (formerly Allscripts)](#does-veradigm-have-an-api)** | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ | ➖ |
 | **[DrChrono](#does-drchrono-have-an-api)** | 🟡 | 🟢 | 🟢 | 🟢 | ➖ | ➖ | ➖ | ➖ |
-| **[Elation Health](#does-elation-have-an-api)** | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | ➖ | ➖ | 🟡 |
+| **[Elation Health](#does-elation-have-an-api)** | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | 🟢 | ➖ | 🟡 |
 <!-- /quick:EHR -->
 
 ### Dental
@@ -63,7 +62,7 @@ It covers eClinicalWorks, athenahealth, ModMed, NextGen, Tebra, AdvancedMD, Epic
 | **Read appointments and billing from code** | The vendor's own API, not FHIR | Tebra, Open Dental, Dentrix and DrChrono for both. ModMed for appointments and charges |
 | **Build an app patients connect to** | FHIR | eClinicalWorks, ModMed, NextGen, Tebra, AdvancedMD, Epic, Oracle Health, Elation |
 | **Analyze clinical data for many patients** | FHIR bulk export | ModMed, NextGen Office, Tebra, Oracle Health |
-| **Keep a full copy, or change systems** | EHI export | eClinicalWorks, ModMed, Tebra, AdvancedMD, Epic |
+| **Keep a full copy, or change systems** | EHI export | eClinicalWorks, ModMed, Tebra, AdvancedMD, Epic, Elation |
 | **Avoid building anything** | A vendor the EHR company already approved | Dentrix and Eaglesoft both point practices to approved vendors |
 
 **You often need two routes:** one export to load the history, then a report or API to keep it current.
@@ -126,7 +125,7 @@ What the vendors' own pages show:
 | **EHI export** | 🟡&nbsp;Limited | One patient on demand, the whole practice by request. The page that explains the format returned an error | [1](https://www.eclinicalworks.com/resources/certified-ehr-technology/) |
 | **Scheduled reports** | 🟢&nbsp;Documented | All eBO reports can be scheduled and sent by email | [1](https://www.eclinicalworks.com/products-services/ebo/) |
 | **How you get access** | 🟢&nbsp;Documented | The practice turns FHIR on inside eClinicalWorks (On-Demand Activation) | [1](https://www.eclinicalworks.com/resources/certified-ehr-technology/) |
-| **Published fees** | 🟡&nbsp;Limited | Certified FHIR APIs are free for now, with 30 days' notice of any fee. The Scheduling API needs a pricing agreement, and we found no amounts | [1](https://www.eclinicalworks.com/resources/certified-ehr-technology/), [2](https://connect4.healow.com/apps/jsp/dev/r4/gettingStarted.jsp) |
+| **Published fees** | 🟡&nbsp;Limited | Certified FHIR APIs are free for now, with 30 days' notice of any fee. The Scheduling API needs a pricing agreement, and we found no amounts | [1](https://www.eclinicalworks.com/resources/certified-ehr-technology/), [2](https://connect4.healow.com/apps/jsp/dev/devHome.jsp) |
 | **Developer pages** | 🟢&nbsp;Documented | Patient app documentation is public, and there is a sandbox | [1](https://connect4.healow.com/apps/jsp/dev/r4/gettingStarted.jsp) |
 
 > "at no cost at this time" ([source](https://www.eclinicalworks.com/resources/certified-ehr-technology/))
@@ -186,18 +185,18 @@ What the vendors' own pages show:
 |---|---|---|---|
 | **FHIR API** | 🟢&nbsp;Documented | Enterprise: DSTU2 and R4 for patient apps. Office: R4 | [1](https://www.nextgen.com/api) |
 | **Other API** | 🟢&nbsp;Documented | Enterprise only: a REST API with more than 800 routes, some of which can write data | [1](https://www.nextgen.com/api) |
-| **Appointments** | 🟡&nbsp;Limited | NextGen says its Enterprise APIs cover practice management data. The full list of routes is only open to approved developers | [1](https://www.nextgen.com/api) |
-| **Billing** | 🟡&nbsp;Limited | Same as appointments: practice management data is covered, but the detail isn't public | [1](https://www.nextgen.com/api) |
+| **Appointments** | 🟡&nbsp;Limited | NextGen says its Enterprise APIs cover practice management data. Its public documentation covers USCDI data, the federal core set of mostly clinical records, and we found no appointments in it. You get the full documentation after sending NextGen your developer details | [1](https://www.nextgen.com/api), [2](https://www.nextgen.com/api/enterprise-uscdi-documentation) |
+| **Billing** | 🟡&nbsp;Limited | Same as appointments. The public documentation has a few billing codes, but we found no charge or payment records in it | [1](https://www.nextgen.com/api), [2](https://www.nextgen.com/api/enterprise-uscdi-documentation) |
 | **Bulk export** | 🟡&nbsp;Limited | Office has a Bulk FHIR API, limited to one request per patient per week. We found no bulk API described for Enterprise | [1](https://www.nextgen.com/api), [2](https://www.nextgen.com/api/regulatory-ngo) |
 | **How you get access** | 🟢&nbsp;Documented | Enterprise: submit the onboarding form, sign API terms and test before going live. Office: contact the API team | [1](https://www.nextgen.com/api), [2](https://www.nextgen.com/api/regulatory-nge), [3](https://www.nextgen.com/api/regulatory-ngo) |
-| **Published fees** | 🟢&nbsp;Documented | Office bulk: $2,400 once plus $100 a month, per vendor per practice. Enterprise: free for patient apps and for a client's own apps, variable for vendors | [1](https://www.nextgen.com/api/regulatory-ngo), [2](https://www.nextgen.com/api/regulatory-nge) |
-| **Developer pages** | 🟢&nbsp;Documented | Public overview. Full Enterprise documentation comes after you apply | [1](https://www.nextgen.com/api), [2](https://www.nextgen.com/developer-program) |
+| **Published fees** | 🟢&nbsp;Documented | Office, per vendor per practice: Smart App Launch is $2,400 once plus $50 a month, and bulk FHIR is $2,400 once plus $100 a month. Enterprise: free for patient apps and for a client's own apps, variable for vendors | [1](https://www.nextgen.com/api/regulatory-ngo), [2](https://www.nextgen.com/api/regulatory-nge), [3](https://www.nextgen.com/developer-program) |
+| **Developer pages** | 🟢&nbsp;Documented | Public Enterprise API documentation for USCDI data, and public FHIR documentation. Full Enterprise documentation comes after you send your developer details | [1](https://www.nextgen.com/api), [2](https://www.nextgen.com/api/enterprise-uscdi-documentation) |
 
 **Not checked:** EHI export (A help page for exporting a patient's EHI exists, but its text didn't load for us); Scheduled reports (The report help pages didn't load for us).
 
 > "NextGen Office Bulk FHIR API - $2,400" ([source](https://www.nextgen.com/api/regulatory-ngo))
 
-**Look here yourself:** [Extract Patient EHI (NextGen Enterprise help)](https://docs.nextgen.com/en-US/file-maintenance-help-for-nextgenc2ae-enterprise-3270135/extract-patient-ehi-290684).
+**Look here yourself:** [NextGen Enterprise help page on extracting patient EHI, which didn't load for us](https://docs.nextgen.com/en-US/file-maintenance-help-for-nextgenc2ae-enterprise-3270135/extract-patient-ehi-290684).
 
 **Want help with it?** See [NextGen data access](https://slashdev.io/nextgen-data-access).
 <!-- /system:nextgen -->
@@ -299,16 +298,6 @@ What the vendors' own pages show:
 
 ---
 
-<!-- system:veradigm -->
-### Does Veradigm have an API?
-
-**We couldn't check.** Veradigm's developer site refused our automated visit. That says nothing about what it offers.
-
-**Look here yourself:** [Veradigm developer site](https://developer.veradigm.com/).
-<!-- /system:veradigm -->
-
----
-
 <!-- system:drchrono -->
 ### Does DrChrono have an API?
 
@@ -346,11 +335,12 @@ What the vendors' own pages show:
 | **Appointments** | 🟢&nbsp;Documented | There is a Scheduling API | [1](https://help.elationhealth.com/llms.txt) |
 | **Billing** | 🟢&nbsp;Documented | There is a Billing API. We didn't check its fields | [1](https://help.elationhealth.com/llms.txt) |
 | **Bulk export** | 🟢&nbsp;Documented | The Hosted Database, through Snowflake. Its table list is public | [1](https://help.elationhealth.com/core-developer-access) |
+| **EHI export** | 🟢&nbsp;Documented | One patient at a time by an Admin user, or the whole practice by request to Elation. Files are PDF, XML or images. Custom reports may cost extra | [1](https://help.elationhealth.com/articles/EHI-Export-Criteria) |
 | **How you get access** | 🟢&nbsp;Documented | Free sandbox first, after signing an API agreement. Live access for your own build needs Core Developer | [1](https://help.elationhealth.com/core-developer-faq), [2](https://help.elationhealth.com/core-developer-access) |
 | **Published fees** | 🟡&nbsp;Limited | Charged for every provider, with no per-call charges. There is a pricing page we didn't open | [1](https://help.elationhealth.com/core-developer-faq) |
 | **Developer pages** | 🟢&nbsp;Documented | Public documentation | [1](https://help.elationhealth.com/llms.txt) |
 
-**Not checked:** EHI export; Scheduled reports.
+**Not checked:** Scheduled reports.
 
 > "The Hosted Database is built for analytics, not for driving live workflows." ([source](https://help.elationhealth.com/core-developer-faq))
 <!-- /system:elation -->
@@ -517,12 +507,12 @@ Send the [email above](#an-email-to-send-any-vendor). "Not found" only means we 
 
 ## Use the data
 
-Everything in the tables comes from one file, [`data/systems.json`](data/systems.json). You need Python 3.10 or newer, and there's nothing to install.
+Everything in the tables comes from [`data/systems.json`](data/systems.json). The phrases we expect on each page are in [`data/sources.json`](data/sources.json). You need Python 3.10 or newer, and there's nothing to install.
 
 ```bash
 git clone https://github.com/slashdevhq/ehr-data-access-directory.git
 cd ehr-data-access-directory
-python3 scripts/check_sources.py            # are the sources and quotes still there?
+python3 scripts/check_sources.py            # are the pages, phrases and quotes still there?
 python3 -m unittest discover -s tests       # does the data follow our rules?
 ```
 
@@ -534,9 +524,9 @@ Each system has ten facts. Each fact has a status, a short note and its sources.
 
 - **Official pages only:** vendor sites, help centers and public PDFs, plus federal rules. No blog roundups or forum posts.
 - **We didn't log in, sign up or ask for access.** Many vendors share more once you're a customer or approved developer.
-- **We don't work around blocks.** athenahealth and Veradigm refused our automated visits, so their rows are "not checked". One Eaglesoft page did too.
+- **We don't work around blocks.** athenahealth refused our automated visits, so its rows are "not checked". One Eaglesoft page and the federal product list did too.
 - **We left out documents marked confidential,** even when a public page links to them.
-- **A script opens every source again** and looks for each quoted sentence. On this date it opened all 45 source pages. Quotes from Dentrix and DrChrono need a browser, so we checked those two by hand.
+- **A script checks every outside link in this README.** It opens each page and looks for a phrase we expect there, plus any sentence we quote. It treats "are you human?" pages as a failure. PDFs and a few pages that need a browser are listed for a person to check. A pass means the page is still there, not that every note was read again.
 - **Some systems are thinner than others.** Epic, Oracle Health, DrChrono and Elation have more gaps.
 - **What you can get depends on** your version, license, settings and contract.
 

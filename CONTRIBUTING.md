@@ -18,9 +18,10 @@ Open an issue with:
 ## Editing the data yourself
 
 1. Edit `data/systems.json` and set `last_checked` to today.
-2. Run `python3 scripts/build_readme.py`. Don't edit the tables or system sections in the README by hand.
-3. Run `python3 scripts/check_sources.py` and `python3 -m unittest discover -s tests`.
-4. Open a pull request.
+2. For each new link, add the page and a short phrase from it to `data/sources.json`. Set `check` to `manual` for PDFs and pages that need a browser, or `blocked` if the site refuses scripts.
+3. Run `python3 scripts/build_readme.py`. Don't edit the tables or system sections in the README by hand.
+4. Run `python3 scripts/check_sources.py` and `python3 -m unittest discover -s tests`.
+5. Open a pull request.
 
 | Status | Use it when |
 |---|---|
@@ -29,6 +30,6 @@ Open an issue with:
 | `not_found` | We looked and found nothing public. Never write this up as a "no" |
 | `not_checked` | We didn't look, or the site blocked us |
 
-Copy quotes exactly. Set `check` to `manual` if the page needs a browser.
+Copy quotes exactly. In `systems.json`, set `check` to `manual` if the quote is on a page that needs a browser.
 
 If a site blocks the script, open the page yourself. Please don't add ways around the block.

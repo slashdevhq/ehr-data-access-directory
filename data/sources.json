@@ -1,0 +1,302 @@
+{
+  "https://www.eclinicalworks.com/resources/certified-ehr-technology/": {
+    "expect": "at no cost at this time",
+    "check": "auto"
+  },
+  "https://www.eclinicalworks.com/products-services/ebo/": {
+    "expect": "all reports can be scheduled and delivered via email",
+    "check": "auto"
+  },
+  "https://www.eclinicalworks.com/products-services/interoperability/practice-management-integrations/": {
+    "expect": "follows standard HL7 SIU messaging protocol",
+    "check": "auto"
+  },
+  "https://www.eclinicalworks.com/products-services/interoperability/financial-integrations/": {
+    "expect": "837 ANSI Claim file format through SFTP",
+    "check": "auto"
+  },
+  "https://connect4.healow.com/apps/jsp/dev/devHome.jsp": {
+    "expect": "Sign the pricing agreement",
+    "check": "auto"
+  },
+  "https://connect4.healow.com/apps/jsp/dev/r4/gettingStarted.jsp": {
+    "expect": "standard process for using the FHIR scheduling API",
+    "check": "auto"
+  },
+  "https://portal.api.modmed.com/": {
+    "expect": "The API supports bulk data export in",
+    "check": "auto"
+  },
+  "https://portal.api.modmed.com/docs/ema-proprietary-api": {
+    "expect": "Our proprietary API allows connected applications",
+    "check": "auto"
+  },
+  "https://portal.api.modmed.com/reference/get_fhir-v2-appointment": {
+    "expect": "Retrieve All Appointments for a Practice/Firm",
+    "check": "auto"
+  },
+  "https://portal.api.modmed.com/reference/post_export": {
+    "expect": "all resource types the token is scoped for",
+    "check": "auto"
+  },
+  "https://portal.api.modmed.com/reference/chargesfinancial": {
+    "expect": "Find Charges for a Patient",
+    "check": "auto"
+  },
+  "https://portal.api.modmed.com/docs/register-to-become-a-modmed-certified-fhir-api-vendor": {
+    "expect": "it is recommended that you create a Bulk FHIR application",
+    "check": "auto"
+  },
+  "https://www.modmed.com/onc-certification/": {
+    "expect": "EHI Export Data Dictionary for a Bulk Population",
+    "check": "auto"
+  },
+  "https://www.modmed.com/press-release/modmed-launches-new-modmed-ai-analytics-at-momentum-2026/": {
+    "expect": "Users can schedule reports in PDF or Excel format",
+    "check": "auto"
+  },
+  "https://www.modmed.com/wp-content/uploads/2025/02/crp-12146-EMA-Mandatory-Disclosures-Feb-25-Update-FINAL.pdf": {
+    "expect": "No fee charged for certified APIs",
+    "check": "manual"
+  },
+  "https://www.nextgen.com/api": {
+    "expect": "is provided following submission of developer details",
+    "check": "auto"
+  },
+  "https://www.nextgen.com/api/enterprise-uscdi-documentation": {
+    "expect": "Enterprise USCDI Documentation",
+    "check": "auto"
+  },
+  "https://www.nextgen.com/api/regulatory-ngo": {
+    "expect": "NextGen Office Smart App Launch API - $2,400",
+    "check": "auto"
+  },
+  "https://www.nextgen.com/api/regulatory-nge": {
+    "expect": "Open Access Developer Program",
+    "check": "auto"
+  },
+  "https://www.nextgen.com/developer-program": {
+    "expect": "There is no charge to develop a Patient Access app",
+    "check": "auto"
+  },
+  "https://docs.nextgen.com/en-US/file-maintenance-help-for-nextgenc2ae-enterprise-3270135/extract-patient-ehi-290684": {
+    "expect": "Extract Patient EHI",
+    "check": "manual"
+  },
+  "https://www.tebra.com/wp-content/uploads/2025/05/Tebra-FHIR-API-User-Guide.pdf": {
+    "expect": "These applications also require additional fees",
+    "check": "manual"
+  },
+  "https://helpme.tebra.com/Tebra_PM/12_API_and_Integration": {
+    "expect": "we do not currently support HL7 messaging",
+    "check": "auto"
+  },
+  "https://helpme.tebra.com/Platform/Practice_Settings/Data_Management/Export_Patient_Clinical_Data": {
+    "expect": "ability to export patient clinical data in bulk",
+    "check": "auto"
+  },
+  "https://www.tebra.com/tebra-resources/macra-mips": {
+    "expect": "EHI Export Functionality",
+    "check": "auto"
+  },
+  "https://www.advancedmd.com/group-practice/developer-solutions/": {
+    "expect": "known as the Connect APIs",
+    "check": "auto"
+  },
+  "https://www.advancedmd.com/medical-office-software/data-export/": {
+    "expect": "Microsoft Access database file",
+    "check": "auto"
+  },
+  "https://www.advancedmd.com/learn/practice-management-demo/": {
+    "expect": "Schedule key reports to run automatically",
+    "check": "auto"
+  },
+  "https://info.advancedmd.com/rs/332-PCG-555/images/advancedmd-sheet-costsLimitationDisclosure.pdf": {
+    "expect": "No fee is charged for this capability",
+    "check": "manual"
+  },
+  "https://ddp.dentrix.com/pages/faq": {
+    "expect": "$5,000 READ, $5,000 WRITE",
+    "check": "manual"
+  },
+  "https://magazine.dentrix.com/schedule-routine-tasks-and-reports-to-run-automatically/": {
+    "expect": "you can schedule reports or tasks to run on daily, weekly, monthly, or yearly intervals",
+    "check": "auto"
+  },
+  "https://www.henryscheinone.com/dental-solutions/api-exchange/api-exchange-vendors/": {
+    "expect": "Join the Henry Schein One API Exchange",
+    "check": "auto"
+  },
+  "https://www.henryscheinone.com/dental-solutions/api-exchange/customer-faqs/": {
+    "expect": "unless they are developing their own software application",
+    "check": "auto"
+  },
+  "https://www.opendental.com/site/apispecification.html": {
+    "expect": "This is different from the FHIR API",
+    "check": "auto"
+  },
+  "https://www.opendental.com/resources/OpenDentalFHIR19-4Spec.pdf": {
+    "expect": "An appointment for a patient",
+    "check": "manual"
+  },
+  "https://www.opendental.com/site/apiappointments.html": {
+    "expect": "Appointments PUT (update)",
+    "check": "auto"
+  },
+  "https://www.opendental.com/site/apiqueries.html": {
+    "expect": "Queries are screened to be read-only",
+    "check": "auto"
+  },
+  "https://www.opendental.com/site/apisetup.html": {
+    "expect": "Requests take one to three business days to process",
+    "check": "auto"
+  },
+  "https://www.opendental.com/site/apipermissions.html": {
+    "expect": "Pricing is per location",
+    "check": "auto"
+  },
+  "https://pattersonsupport.custhelp.com/app/answers/detail/a_id/23926/~/download-and-install-eaglesoft-api": {
+    "expect": "The Eaglesoft API will automatically install",
+    "check": "auto"
+  },
+  "https://pattersonsupport.custhelp.com/app/answers/detail/a_id/18100/~/eaglesoft-third-party-integrations": {
+    "expect": "We strongly encourage you to only use services",
+    "check": "auto"
+  },
+  "https://pattersonsupport.custhelp.com/euf/assets/Answers/33604/EagleSoft%20EULA%20Final-Final%2010-11-23.pdf": {
+    "expect": "scrape, collect, harvest any content",
+    "check": "manual"
+  },
+  "https://www.pattersondental.com/cp/software/dental-practice-management-software/patterson-innovation-connection-software-vendors": {
+    "expect": "",
+    "check": "blocked"
+  },
+  "https://open.epic.com/": {
+    "expect": "750 no-cost APIs",
+    "check": "auto"
+  },
+  "https://open.epic.com/EHITables": {
+    "expect": "manual one-time export",
+    "check": "auto"
+  },
+  "https://docs.oracle.com/en/industries/health/millennium-platform-apis/": {
+    "expect": "Oracle no longer supports DSTU 2 FHIR APIs",
+    "check": "auto"
+  },
+  "https://docs.oracle.com/en/industries/health/millennium-platform-apis/mfbda/bulk_data_access.html": {
+    "expect": "supports the Group Export operation",
+    "check": "auto"
+  },
+  "https://app.drchrono.com/api-docs/": {
+    "expect": "limited to 500 calls per hour",
+    "check": "manual"
+  },
+  "https://help.elationhealth.com/core-developer-faq": {
+    "expect": "The FHIR R4 API supports read and search only",
+    "check": "auto"
+  },
+  "https://help.elationhealth.com/core-developer-access": {
+    "expect": "Sandbox access is free",
+    "check": "auto"
+  },
+  "https://help.elationhealth.com/llms.txt": {
+    "expect": "Scheduling API",
+    "check": "auto"
+  },
+  "https://help.elationhealth.com/articles/EHI-Export-Criteria": {
+    "expect": "To export EHI data for a single patient",
+    "check": "auto"
+  },
+  "https://www.athenahealth.com/developer-portal": {
+    "expect": "",
+    "check": "blocked"
+  },
+  "https://docs.athenahealth.com/api/": {
+    "expect": "",
+    "check": "blocked"
+  },
+  "https://docs.mydata.athenahealth.com/fhir-r4/ehiexport.html": {
+    "expect": "",
+    "check": "blocked"
+  },
+  "https://chpl.healthit.gov": {
+    "expect": "",
+    "check": "blocked"
+  },
+  "https://www.ecfr.gov/current/title-45/section-170.315": {
+    "expect": "electronic and in a computable format",
+    "check": "auto"
+  },
+  "https://www.ecfr.gov/current/title-45/part-171": {
+    "expect": "Information Blocking",
+    "check": "auto"
+  },
+  "https://www.ecfr.gov/current/title-45/section-171.302": {
+    "expect": "switching health IT",
+    "check": "auto"
+  },
+  "https://slashdev.io": {
+    "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://slashdev.io/ad-revenue-attribution": {
+    "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://slashdev.io/advancedmd-data-access": {
+    "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://slashdev.io/athenahealth-data-access": {
+    "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://slashdev.io/book": {
+    "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://slashdev.io/dentrix-data-access": {
+    "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://slashdev.io/eaglesoft-data-access": {
+    "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://slashdev.io/eclinicalworks-data-access": {
+    "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://slashdev.io/ehr-integrations": {
+    "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://slashdev.io/healthcare-app-development": {
+    "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://slashdev.io/hipaa-compliant-ai": {
+    "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://slashdev.io/modmed-data-access": {
+    "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://slashdev.io/nextgen-data-access": {
+    "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://slashdev.io/open-dental-data-access": {
+    "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://slashdev.io/our-portfolio/blue-sky-md": {
+    "expect": "Slashdev",
+    "check": "auto"
+  },
+  "https://slashdev.io/tebra-data-access": {
+    "expect": "Slashdev",
+    "check": "auto"
+  }
+}

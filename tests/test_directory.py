@@ -15,6 +15,7 @@ import build_readme  # noqa: E402
 import check_sources  # noqa: E402
 
 SYSTEMS = json.loads((ROOT / "data/systems.json").read_text())
+SOURCES = json.loads((ROOT / "data/sources.json").read_text())
 README = (ROOT / "README.md").read_text()
 CLAIMS = ("documented", "limited")  # these two say something about the vendor
 
@@ -84,23 +85,80 @@ class ReadmeTest(unittest.TestCase):
         self.assertNotRegex(README, "[\u2013\u2014]")
 
 
+class SourceListTest(unittest.TestCase):
+    def test_every_link_is_checked(self):
+        used = check_sources.links(README)
+        for system in SYSTEMS:
+            for fact in system["facts"].values():
+                used.update(fact["sources"])
+        self.assertEqual(used, set(SOURCES), "README links and data/sources.json differ")
+
+    def test_every_page_has_a_phrase(self):
+        for url, entry in SOURCES.items():
+            self.assertIn(entry["check"], ("auto", "manual", "blocked"), url)
+            if entry["check"] != "blocked":
+                self.assertTrue(check_sources.squash(entry["expect"]), url)
+
+    def test_no_claim_rests_on_a_blocked_page(self):
+        for system in SYSTEMS:
+            for fact in system["facts"].values():
+                for url in fact["sources"]:
+                    self.assertNotEqual(SOURCES[url]["check"], "blocked", url)
+
+    def test_the_number_of_systems_is_right(self):
+        counts = re.findall(r"(\d+) EHR and dental systems", README)
+        self.assertTrue(counts)
+        self.assertEqual(set(counts), {str(len(SYSTEMS))})
+
+
 class SourceCheckTest(unittest.TestCase):
-    job = ("https://example.com", [("Demo", "It's a SOAP-based service.", False)])
+    url = "https://example.com"
+    auto = {"expect": "SOAP-based service", "check": "auto"}
+    known_block = {"expect": "", "check": "blocked"}
+    real = "<title>API help</title><p>Yes. It\u2019s a SOAP\u2011based service.</p>" + "<p>More text.</p>" * 200
 
-    def test_finds_the_quote_despite_punctuation(self):
-        page = check_sources.squash("Yes. It\u2019s a SOAP\u2011based service. More text.")
-        self.assertEqual(check_sources.check(self.job, lambda url: page)[0], "ok")
+    def run_check(self, page, entry=None, quotes=(), url=None):
+        return check_sources.check(url or self.url, entry or self.auto, quotes,
+                                   lambda _: page.encode())[0]
 
-    def test_reports_a_missing_quote(self):
-        self.assertEqual(check_sources.check(self.job, lambda url: "other")[0], "failed")
+    def refuse(self, code, entry):
+        def read(url):
+            raise urllib.error.HTTPError(url, code, "", None, io.BytesIO())
+        return check_sources.check(self.url, entry, (), read)[0]
 
-    def test_separates_blocked_from_gone(self):
-        def refuse(code):
-            def read(url):
-                raise urllib.error.HTTPError(url, code, "", None, io.BytesIO())
-            return read
-        self.assertEqual(check_sources.check(self.job, refuse(403))[0], "blocked")
-        self.assertEqual(check_sources.check(self.job, refuse(404))[0], "failed")
+    def test_finds_the_phrase_and_quote(self):
+        self.assertEqual(self.run_check(self.real, quotes=["It's a SOAP-based service."]), "ok")
+
+    def test_a_missing_phrase_or_quote_fails(self):
+        self.assertEqual(self.run_check("<p>Something else</p>"), "failed")
+        self.assertEqual(self.run_check(self.real, quotes=["It is free."]), "failed")
+
+    def test_block_pages_fail_even_with_the_phrase(self):
+        for page in ("<title>Just a moment...</title><p>SOAP-based service</p>",
+                     "<title>Access Denied</title><p>SOAP-based service</p>",
+                     "<p>SOAP-based service. Verify you are human by completing the action below.</p>",
+                     "<p>SOAP-based service. Please complete the CAPTCHA.</p>",
+                     self.real + "<p>Pardon our interruption</p>"):
+            self.assertEqual(self.run_check(page), "failed", page[:60])
+
+    def test_block_pages_fail_for_manual_pages_too(self):
+        manual = {"expect": "SOAP-based service", "check": "manual"}
+        self.assertEqual(self.run_check(self.real, manual), "manual")
+        self.assertEqual(self.run_check("<title>Attention Required! | Cloudflare</title>", manual), "failed")
+
+    def test_normal_pages_may_mention_captcha(self):
+        page = self.real + "<p>This site is protected by reCAPTCHA. Error 403 Forbidden means no key.</p>"
+        self.assertEqual(self.run_check(page), "ok")
+
+    def test_a_web_page_in_place_of_a_pdf_fails(self):
+        url = self.url + "/guide.pdf"
+        self.assertEqual(self.run_check("<p>SOAP-based service</p>", url=url), "failed")
+        self.assertEqual(self.run_check("%PDF-1.7", url=url), "manual")
+
+    def test_only_known_blocks_are_allowed(self):
+        self.assertEqual(self.refuse(403, self.auto), "failed")
+        self.assertEqual(self.refuse(403, self.known_block), "blocked")
+        self.assertEqual(self.refuse(404, self.known_block), "failed")
 
 
 if __name__ == "__main__":

@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
-"""Open every source page, and check that each quoted sentence is still there.
+"""Open every outside link in the README, and look for the words we expect.
 
-ok       the page opened, and the quote (if any) is on it
-manual   the quote is on a page that needs a browser, so a person checks it
-blocked  the site refused this script (401, 403 or 429). Open it yourself
-failed   the page is gone, or the quote is no longer on it
+data/sources.json holds one short phrase per page. Quotes in systems.json are
+checked too. Each page ends up as one of these:
+
+ok       the page opened, and has the phrase and any quote
+manual   a PDF or a page that needs a browser. It opened, but a person has to
+         look for the phrase
+blocked  a site we already know refuses scripts. Open it yourself
+failed   the page is gone, shows a block or CAPTCHA page, or lost the words
 
 A failed check does not mean the vendor changed its policy. Read the page
 before you edit the data. This script never tries to get around a block.
@@ -22,56 +26,102 @@ from concurrent.futures import ThreadPoolExecutor
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 AGENT = "Mozilla/5.0 (compatible; ehr-data-access-directory source check)"
+REFUSED = (401, 403, 429)
+
+# Words that only a block page uses.
+BLOCK_TEXT = ("verify you are human", "verifying you are human", "confirm you are human",
+              "are you a robot", "you are not a robot", "checking your browser before",
+              "enable javascript and cookies to continue", "pardon our interruption",
+              "unusual traffic from your", "attention required! | cloudflare",
+              "incapsula incident id", "complete the captcha", "solve the captcha",
+              "due to aggressive automated scraping")
+# Words a normal page may also use, so these only count in a title or a very short page.
+SHORT_BLOCK_TEXT = ("access denied", "403 forbidden", "request blocked", "just a moment",
+                    "request access", "captcha", "too many requests")
+SHORT_PAGE = 1500
 
 
 def squash(text):
     return re.sub(r"[^a-z0-9]+", "", text.lower())
 
 
-def read_page(url):
+def visible(raw):
+    raw = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", raw)
+    return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", raw)).split())
+
+
+def block_words(raw):
+    """Return the words that show this is a block page, or an empty string."""
+    text = visible(raw).lower()
+    title = re.search(r"(?is)<title[^>]*>(.*?)</title>", raw)
+    short = (visible(title[1]).lower() if title else "") + " " + (
+        text if len(text) < SHORT_PAGE else "")
+    return next((words for words in BLOCK_TEXT if words in text), "") or next(
+        (words for words in SHORT_BLOCK_TEXT if words in short), "")
+
+
+def fetch(url):
     request = urllib.request.Request(url, headers={"User-Agent": AGENT})
     with urllib.request.urlopen(request, timeout=45) as response:
-        raw = response.read().decode("utf-8", "ignore")
-    return squash(html.unescape(re.sub(r"<[^>]+>", " ", raw)))
+        return response.read()
 
 
-def jobs(systems):
-    """One job per page: {url: [(system name, quote, needs a person), ...]}"""
-    pages = {}
-    for system in systems:
-        for fact in system["facts"].values():
-            for url in fact["sources"]:
-                pages.setdefault(url, [])
-        if system["quote"]:
-            pages.setdefault(system["quote_source"], []).append(
-                (system["name"], system["quote"], system["check"] == "manual"))
-    return pages
+def links(readme):
+    """Every web page the README links to."""
+    found = re.findall(r"\]\((https?://[^)\s]+)\)", readme)
+    return set(found) | set(re.findall(r'href="(https?://[^"]+)"', readme))
 
 
-def check(job, read=read_page):
-    url, quotes = job
+def check(url, entry, quotes=(), read=fetch):
+    """Return (state, reason) for one page."""
+    known_block = entry["check"] == "blocked"
     try:
-        text = read(url)
+        body = read(url)
     except urllib.error.HTTPError as error:
-        return ("blocked" if error.code in (401, 403, 429) else "failed"), url, f"HTTP {error.code}"
+        if error.code in REFUSED:
+            return ("blocked" if known_block else "failed"), f"refused this script, HTTP {error.code}"
+        return "failed", f"HTTP {error.code}"
     except OSError as error:
-        return "failed", url, str(error)
-    for name, quote, by_hand in quotes:
-        if by_hand:
-            return "manual", url, f"{name}: look for \"{quote}\""
-        if squash(quote) not in text:
-            return "failed", url, f"{name}: quote not found"
-    return "ok", url, ""
+        return "failed", str(error)
+
+    if url.lower().endswith(".pdf"):
+        if b"%PDF" not in body[:1024]:
+            return "failed", "expected a PDF and got something else"
+        return "manual", f"look for \"{entry['expect']}\""
+    raw = body.decode("utf-8", "ignore")
+    words = block_words(raw)
+    if words:
+        return ("blocked" if known_block else "failed"), f"block page: \"{words}\""
+    if known_block:
+        return "manual", "this used to be blocked and now opens. Read it and add a phrase"
+    if entry["check"] == "manual":
+        return "manual", f"look for \"{entry['expect']}\""
+    text = squash(visible(raw))
+    for phrase in (entry["expect"], *quotes):
+        if squash(phrase) not in text:
+            return "failed", f"not on the page: \"{phrase}\""
+    return "ok", ""
 
 
 def main():
+    sources = json.loads((ROOT / "data/sources.json").read_text())
     systems = json.loads((ROOT / "data/systems.json").read_text())
+    missing = links((ROOT / "README.md").read_text()) - set(sources)
+    if missing:
+        sys.exit("Add these to data/sources.json: " + ", ".join(sorted(missing)))
+    quotes = {}
+    for system in systems:
+        if system["quote"]:
+            quotes.setdefault(system["quote_source"], []).append(system["quote"])
+
     with ThreadPoolExecutor(6) as pool:
-        results = list(pool.map(check, jobs(systems).items()))
-    for state in ("failed", "blocked", "manual"):
-        for result, url, why in results:
-            if result == state:
-                print(f"{state.upper():8} {url} {why}")
+        results = list(pool.map(
+            lambda item: (*check(item[0], item[1], quotes.get(item[0], ())), item[0]),
+            sources.items()))
+    for wanted in ("failed", "blocked", "manual"):
+        for state, why, url in results:
+            if state == wanted:
+                print(f"{state.upper():8} {url}\n         {why}")
     counts = {s: sum(r[0] == s for r in results) for s in ("ok", "manual", "blocked", "failed")}
     print(counts)
     sys.exit(1 if counts["failed"] else 0)
